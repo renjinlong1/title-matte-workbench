@@ -1,0 +1,15 @@
+# 测试与临时产物（不入库）
+v9test/
+.workbuddy/
+.wbapp_*.genie
+*.mp4
+
+# 设计脚本与素材（历史实验）
+design_*.py
+fix_*.py
+*.ttf
+*.b64
+
+# 临时/中间图片
+_temp_*.png
+*.psd
