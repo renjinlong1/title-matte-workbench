@@ -397,10 +397,18 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <div class="dz-row">
       <select id="designStyle">
         <optgroup label="🎬 短剧封面（参考图同款）">
+          <option value="hockey_prince">冰球王子（冷白笔刷 + 冰蓝 + 荧光粉 + 冰冠）</option>
           <option value="duo_chrome">双色铬光（银蓝 × 玫红 + 流光）</option>
           <option value="baroque_gold">巴洛克金饰（金浮雕 + 虹彩内芯 + 皇冠）</option>
           <option value="pop_cartoon">多色漫画贴纸（分词换色 + 粗白边 + 硬投影）</option>
           <option value="gold_extrude">金块立体（金色挤出 + 红色重音）</option>
+          <option value="neon_script">霓虹粉手写（粉白渐变 + 强发光 + 飞白长尾）</option>
+          <option value="strategy_gold">金粉综艺（金箔立体 + 玫红立体 + 丝带心饰）</option>
+          <option value="royal_cubs">童话金绿银（奶油衬线 + 琥珀金 + 翠绿 + 银白）</option>
+          <option value="silver_hell">银白血红（斜切银衬线 + 血红立体主字）</option>
+          <option value="rose_revenge">金玫瑰复仇（金箔衬线 + 血红连笔 + 宝石吊坠）</option>
+          <option value="three_heirs">金粉丝带（金箔衬线 + 粉缎横幅 + 玫瑰金连笔）</option>
+          <option value="white_script">纯白笔刷（斜切衬线 + 大字连笔 + 长飞白）</option>
         </optgroup>
         <optgroup label="🍬 现言 · 甜宠 · 婚礼">
           <option value="husky_plush">冰雪金卷（冰霜衬线 + 金花体 + 毛绒白字）</option>
@@ -640,7 +648,8 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <b>残底最后一道</b>：开「修补笔刷」，模式选 <b>「只擦相近色」</b>，在残底上拖 —— 它只吃掉跟落笔处同色的像素，旁边的字不会被削；容差滑杆控制“吃多宽”。<br>
         <b>配色识别</b>：抠完会自动提取标题的 5 个主色（左栏色块），点<b>「沿用原图配色重绘」</b>即可把这套颜色套到糖果贴纸风格上，输出永远干净。<br>
         <b>排版</b>：长标题<b>自动换行且绝不重叠</b>（先量真实字形墨迹高度，再定画布与行距），标点、引号、破折号原样保留，只在单词 / 汉字之间断行；点<b>「沿用原图配色重绘」</b>会取上一张图的标题色套进糖果贴纸风格，背景一定干净。<br>
-        <b>设计风格</b>：32 种预设按题材分成 8 组（短剧封面 / 现言甜宠 / 古言宫廷 / 都市霸总 / 悬疑灵异 / 科幻末世赛博 / 喜剧男频 / 通用），每个模板名后都标注了适用题材；长标题自动换行且不重叠，标点引号原样保留。参数会自动记住。<br>
+        <b>设计风格</b>：41 种预设按题材分成 8 组（短剧封面 / 现言甜宠 / 古言宫廷 / 都市霸总 / 悬疑灵异 / 科幻末世赛博 / 喜剧男频 / 通用），每个模板名后都标注了适用题材；长标题自动换行且不重叠，标点引号原样保留。参数会自动记住。<br>
+        <b>第七批参考图复刻</b>：短剧封面组新增 7 款（霓虹粉手写 / 金粉综艺 / 童话金绿银 / 银白血红 / 金玫瑰复仇 / 金粉丝带 / 纯白笔刷），对应 8 张参考图中的 7 种风格（末两张为同一张图）；每款配色、描边、发光、层次排版与装饰均为独立配置，不影响原有 32 款。<br>
         <b>隐私</b>：所有计算都在浏览器本地完成，图片不会离开这台电脑。
         </div>
       </details>
@@ -3982,6 +3991,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         pop_cartoon: 'After Divorce\nwith Twins,\nShe Crushes\nthe Cheaters',
         gold_extrude: 'They Were All\nSupposed to\nReject Me',
         husky_plush: "The Wolf Pack's\nSpoiled\nLittle Husky",
+        hockey_prince: 'The Hockey\nPrince\nIs a\nGirl',
         pop_bold: 'My Grumpy Boss\nIs a Secret Softie',
         neon_glow: 'MIDNIGHT PROTOCOL\nA Detective Novel',
         cold_mist: 'The Silent Patient\nNobody Believed Her',
@@ -4338,6 +4348,70 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
   STROKE.frostSilver = 'rgba(108,166,212,.85)'; SHADOW.frostSilver = 'rgba(82,148,208,.6)';
   STROKE.spoiledGold = 'rgba(122,70,6,.95)';   SHADOW.spoiledGold = 'rgba(72,40,0,.58)';
   STROKE.plushWhite = 'rgba(46,64,88,.96)';    SHADOW.plushWhite = 'rgba(22,38,60,.62)';
+
+  /* ===== 第七批：8 张短剧封面参考图复刻配色（第 7 / 8 张为同一张图） =====
+     ① 霓虹粉手写 ② 金粉综艺 ③ 童话金绿银 ④ 银白血红 ⑤ 金玫瑰复仇
+     ⑥ 金粉丝带 ⑦ 纯白笔刷。每款的可复用要点写在 STYLES 对应条目的注释里。 */
+  /* ① 霓虹粉手写：白心 → 亮粉 → 玫红，配白色亮边 + 强粉光晕 */
+  PAL.neonScript = [[0, '#ffffff'], [0.26, '#ffe6f7'], [0.52, '#ff8ad2'], [0.78, '#ff3ba6'], [1, '#c20870']];
+  PAL.neonScriptHot = [[0, '#fff6fc'], [0.30, '#ff9ad9'], [0.62, '#ff2e9c'], [1, '#8c0655']];
+  STROKE.neonScript = 'rgba(255,255,255,.96)';    SHADOW.neonScript = 'rgba(255,44,158,.95)';
+  STROKE.neonScriptHot = 'rgba(255,255,255,.96)'; SHADOW.neonScriptHot = 'rgba(255,44,158,.95)';
+
+  /* ② 金粉综艺：金箔立体 + 玫红立体 + 奶油金 */
+  PAL.strategyGold = [[0, '#fffbe0'], [0.16, '#ffe27a'], [0.40, '#e8a91e'], [0.58, '#fff3b8'], [0.78, '#c07a08'], [1, '#6e3c02']];
+  PAL.strategyPink = [[0, '#fff0fa'], [0.28, '#ff8ecb'], [0.58, '#e82b86'], [0.82, '#ff7ab8'], [1, '#8c0c52']];
+  PAL.strategyCream = [[0, '#ffffff'], [0.46, '#ffe9bd'], [1, '#e0a63a']];
+  STROKE.strategyGold = 'rgba(84,44,4,.95)';   SHADOW.strategyGold = 'rgba(48,22,2,.75)';
+  STROKE.strategyPink = 'rgba(96,6,52,.95)';   SHADOW.strategyPink = 'rgba(70,4,40,.7)';
+  STROKE.strategyCream = 'rgba(96,44,4,.9)';   SHADOW.strategyCream = 'rgba(48,22,2,.6)';
+
+  /* ③ 童话金绿银：奶油衬线 / 琥珀金 / 翠绿 / 银白 */
+  PAL.storyCream = [[0, '#ffffff'], [0.42, '#fff3cf'], [1, '#e8c47a']];
+  PAL.storyAmber = [[0, '#fff6d0'], [0.28, '#ffcf5c'], [0.58, '#f08a1e'], [0.82, '#ffd66a'], [1, '#a44c05']];
+  PAL.storyEmerald = [[0, '#f2ffe0'], [0.32, '#a8e86a'], [0.66, '#3fa832'], [1, '#145c22']];
+  PAL.storySilver = [[0, '#ffffff'], [0.30, '#eaf4ff'], [0.60, '#b9cfe6'], [0.82, '#f4faff'], [1, '#7b93ae']];
+  STROKE.storyCream = 'rgba(90,58,18,.75)';  SHADOW.storyCream = 'rgba(60,40,10,.45)';
+  STROKE.storyAmber = 'rgba(92,50,6,.9)';   SHADOW.storyAmber = 'rgba(56,30,4,.6)';
+  STROKE.storyEmerald = 'rgba(18,62,26,.9)'; SHADOW.storyEmerald = 'rgba(20,60,24,.5)';
+  STROKE.storySilver = 'rgba(38,62,92,.9)';  SHADOW.storySilver = 'rgba(20,40,70,.55)';
+
+  /* ④ 银白血红：冷金属银 + 烈焰红 */
+  PAL.hellSilver = [[0, '#ffffff'], [0.22, '#e6eef6'], [0.45, '#9fb0c2'], [0.58, '#f6fbff'], [0.78, '#c3d0dd'], [1, '#5c6b7d']];
+  PAL.hellRed = [[0, '#ffe6dd'], [0.20, '#ff8b6f'], [0.46, '#ef3b2e'], [0.68, '#ff6b52'], [0.86, '#ad0a18'], [1, '#4d0209']];
+  STROKE.hellSilver = 'rgba(20,28,40,.9)'; SHADOW.hellSilver = 'rgba(10,16,26,.7)';
+  STROKE.hellRed = 'rgba(58,4,10,.95)';    SHADOW.hellRed = 'rgba(40,2,6,.85)';
+
+  /* ⑤ 金玫瑰复仇：亮金 + 血红 */
+  PAL.revengeGold = [[0, '#fffbe8'], [0.16, '#ffe9a0'], [0.40, '#e0ab35'], [0.58, '#fff6cf'], [0.78, '#b8790c'], [1, '#6b3d03']];
+  PAL.revengeRed = [[0, '#fff0ec'], [0.16, '#ff7a6a'], [0.42, '#f0141e'], [0.62, '#ff5a4a'], [0.82, '#a80414'], [1, '#4d0209']];
+  STROKE.revengeGold = 'rgba(86,48,6,.95)'; SHADOW.revengeGold = 'rgba(50,26,4,.6)';
+  STROKE.revengeRed = 'rgba(104,4,16,.95)'; SHADOW.revengeRed = 'rgba(180,10,28,.8)';
+
+  /* ⑥ 金粉丝带：金箔 + 玫瑰金 + 浅粉缎面 + 缎面深粉字 */
+  PAL.heirGold = [[0, '#fffbe8'], [0.18, '#ffe7a4'], [0.42, '#dda32c'], [0.60, '#fff4cc'], [0.80, '#b07310'], [1, '#6a3d05']];
+  PAL.heirRose = [[0, '#fff6fb'], [0.18, '#ffd9ec'], [0.40, '#ff8ec4'], [0.58, '#fff2f8'], [0.76, '#e8498f'], [1, '#8d1258']];
+  PAL.heirBlush = [[0, '#ffffff'], [0.5, '#ffe3f0'], [1, '#f5a8cb']];
+  PAL.heirInk = [[0, '#ff9ec4'], [0.5, '#d4367f'], [1, '#7a0c48']];
+  STROKE.heirGold = 'rgba(86,48,6,.95)';   SHADOW.heirGold = 'rgba(50,26,4,.6)';
+  STROKE.heirRose = 'rgba(118,16,70,.95)'; SHADOW.heirRose = 'rgba(120,16,66,.65)';
+  STROKE.heirBlush = 'rgba(120,20,72,.85)'; SHADOW.heirBlush = 'rgba(120,20,72,.5)';
+  STROKE.heirInk = 'rgba(90,8,50,.9)';     SHADOW.heirInk = 'rgba(90,8,50,.5)';
+
+  /* ⑦ 纯白笔刷：白 → 冷灰微渐变，细冷灰描边保证透明底可读 */
+  PAL.scriptWhite = [[0, '#ffffff'], [0.55, '#f7fafd'], [1, '#d8e2ee']];
+  PAL.scriptGrey = [[0, '#ffffff'], [0.60, '#e9eef5'], [1, '#b6c2d2']];
+  STROKE.scriptWhite = 'rgba(28,36,48,.55)'; SHADOW.scriptWhite = 'rgba(10,16,26,.55)';
+  STROKE.scriptGrey = 'rgba(28,36,48,.5)';   SHADOW.scriptGrey = 'rgba(10,16,26,.5)';
+
+  /* ⑧ 冰球王子：冷白笔刷 + 冰蓝 + 荧光粉（参考 The Hockey Prince Is a Girl 封面）
+     参考图没有深色硬描边 —— 亮度来自「淡冰蓝轮廓边 + 同色外晕」，因此描边色取半透明冷白/浅蓝。 */
+  PAL.iceWhite = [[0, '#ffffff'], [0.38, '#fbfdff'], [0.72, '#eaf4fd'], [1, '#cddeee']];
+  PAL.iceBlue = [[0, '#ffffff'], [0.10, '#d6f5ff'], [0.30, '#8fdcff'], [0.50, '#43b4ee'], [0.74, '#1f7ec8'], [1, '#0d4d8c']];
+  PAL.icePink = [[0, '#fff2f9'], [0.18, '#ffb6d9'], [0.42, '#ff5da9'], [0.66, '#f52a86'], [0.86, '#cf0b64'], [1, '#8c003b']];
+  STROKE.iceWhite = 'rgba(206,236,255,.82)'; SHADOW.iceWhite = 'rgba(14,46,86,.55)';
+  STROKE.iceBlue = 'rgba(224,248,255,.86)';  SHADOW.iceBlue = 'rgba(12,62,120,.6)';
+  STROKE.icePink = 'rgba(255,230,244,.82)';  SHADOW.icePink = 'rgba(120,6,60,.55)';
 
   Object.keys(PAL).forEach(function (k) {
     if (/^candy/.test(k)) { STROKE[k] = 'rgba(255,255,255,.98)'; SHADOW[k] = 'rgba(58,64,132,.42)'; }
@@ -4890,6 +4964,94 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     rose(ctx, 258, 660, 20); rose(ctx, 1355, 560, 15);
   }
 
+  /* ===== 第七批参考图专用装饰（全部为新增函数，不改动任何既有绘制逻辑） ===== */
+  /* 缎带横幅：中央带面 + 两端燕尾 + 上下高光；由 decoUnder 先画，文字再压在缎面上 */
+  function ribbon(ctx, cx, cy, w, h, c1, c2, edge) {
+    ctx.save(); ctx.translate(cx, cy);
+    var g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    g.addColorStop(0, c1); g.addColorStop(0.5, c2); g.addColorStop(1, c1);
+    ctx.fillStyle = g;
+    ctx.strokeStyle = edge || 'rgba(255,255,255,.6)';
+    ctx.lineWidth = Math.max(1, h * 0.035);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2);
+    ctx.lineTo(w / 2 + h * 0.34, 0); ctx.lineTo(w / 2, h / 2);
+    ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2 - h * 0.34, 0);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(96,12,54,.30)';
+    ctx.beginPath(); ctx.moveTo(-w / 2, h / 2); ctx.lineTo(-w / 2 + h * 0.55, h / 2); ctx.lineTo(-w / 2 - h * 0.34, 0); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2 - h * 0.55, h / 2); ctx.lineTo(w / 2 + h * 0.34, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.42)';
+    ctx.fillRect(-w / 2, -h * 0.34, w, Math.max(1, h * 0.055));
+    ctx.restore();
+  }
+  /* 水滴宝石吊坠：细悬线 + 渐变水滴 + 白色高光 */
+  function gemDrop(ctx, cx, cy, s, color) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,240,205,.78)'; ctx.lineWidth = Math.max(1, s * 0.075);
+    ctx.beginPath(); ctx.moveTo(cx, cy - s * 4.0); ctx.lineTo(cx, cy - s * 1.55); ctx.stroke();
+    var g = ctx.createLinearGradient(cx, cy - s * 1.6, cx, cy + s);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, color || '#f2708f'); g.addColorStop(1, 'rgba(110,16,44,.92)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(cx, cy - s * 1.6);
+    ctx.bezierCurveTo(cx + s * 0.95, cy - s * 0.25, cx + s * 0.62, cy + s, cx, cy + s);
+    ctx.bezierCurveTo(cx - s * 0.62, cy + s, cx - s * 0.95, cy - s * 0.25, cx, cy - s * 1.6);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.beginPath(); ctx.ellipse(cx - s * 0.22, cy + s * 0.04, s * 0.12, s * 0.26, -0.35, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  /* 米白玫瑰：三层交错花瓣（参考图白玫瑰装饰） */
+  function whiteRose(ctx, cx, cy, s) {
+    ctx.save(); ctx.translate(cx, cy);
+    for (var ring = 3; ring >= 1; ring--) {
+      var n = ring * 3, r = s * (0.30 + ring * 0.20), ps = s * (0.30 - ring * 0.03);
+      for (var i = 0; i < n; i++) {
+        var a = (i / n) * Math.PI * 2 + ring * 0.35;
+        ctx.save(); ctx.translate(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.62); ctx.rotate(a);
+        var g = ctx.createLinearGradient(0, -ps, 0, ps);
+        g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#fff6ee'); g.addColorStop(1, '#e6cfae');
+        ctx.fillStyle = g; ctx.strokeStyle = 'rgba(160,130,96,.35)'; ctx.lineWidth = Math.max(1, s * 0.012);
+        ctx.beginPath(); ctx.ellipse(0, 0, ps, ps * 0.66, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.fillStyle = '#f6e6c8'; ctx.beginPath(); ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ===== 第八批（冰球王子）专用装饰：冰冠 + 球杆，均为新增函数，不改动既有绘制逻辑 ===== */
+  /* 冰蓝皇冠：冷白 → 冰蓝 → 深蓝三段渐变 + 深蓝勾边 + 冷色外晕（参考图 Prince 顶部的王冠） */
+  function crownIce(ctx, cx, cy, w, c1, c2) {
+    var h = w * 0.70;
+    ctx.save();
+    ctx.shadowColor = 'rgba(96,200,255,.8)'; ctx.shadowBlur = w * 0.40;
+    var g = ctx.createLinearGradient(0, cy - h * 0.70, 0, cy + h * 0.50);
+    g.addColorStop(0, c1 || '#f4fdff'); g.addColorStop(0.45, c2 || '#63c4f2'); g.addColorStop(1, '#1e6cae');
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, cy + h * 0.30);
+    ctx.lineTo(cx - w / 2, cy - h * 0.16);
+    ctx.lineTo(cx - w * 0.25, cy + h * 0.10);
+    ctx.lineTo(cx, cy - h * 0.52);
+    ctx.lineTo(cx + w * 0.25, cy + h * 0.10);
+    ctx.lineTo(cx + w / 2, cy - h * 0.16);
+    ctx.lineTo(cx + w / 2, cy + h * 0.30);
+    ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = Math.max(2, w * 0.030); ctx.strokeStyle = 'rgba(18,86,146,.92)'; ctx.stroke();
+    // 冠带
+    ctx.beginPath(); ctx.rect(cx - w / 2, cy + h * 0.10, w, h * 0.20);
+    ctx.fillStyle = g; ctx.fill(); ctx.stroke();
+    // 冠尖宝石（冷白点 + 深蓝勾边）
+    var gems = [[cx - w * 0.25, cy - h * 0.03], [cx, cy - h * 0.34], [cx + w * 0.25, cy - h * 0.03]];
+    for (var i = 0; i < gems.length; i++) {
+      ctx.beginPath(); ctx.arc(gems[i][0], gems[i][1], w * 0.052, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(240,253,255,.97)'; ctx.fill();
+      ctx.lineWidth = Math.max(1, w * 0.012); ctx.strokeStyle = 'rgba(16,80,140,.78)'; ctx.stroke();
+    }
+    ctx.restore();
+  }
   var STYLES = {
     silver_red: { name: '银白花体 + 正红花体', w: 1600, h: 720,
       lines: [{ f: 'GreatVibes', c: 'silver', s: 185, cy: 205, stroke: 6 }, { f: 'GreatVibes', c: 'red', s: 195, cy: 470, stroke: 6 }],
@@ -5420,6 +5582,245 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         swash(ctx, [180, 720], [300, 760], [430, 700], [520, 730], 'rgba(222,160,50,.9)', 9, 1.5);
         swash(ctx, [1420, 720], [1300, 760], [1170, 700], [1080, 730], 'rgba(222,160,50,.9)', 9, 1.5);
         rose(ctx, 150, 720, 14); rose(ctx, 1450, 720, 14);
+      } },
+
+    /* ===================== 第七批：8 张短剧封面参考图复刻（第 7 / 8 张同图） =====================
+       复用约定：每款只依赖 PAL / STROKE / SHADOW 键名 + 通用装饰函数，不修改既有样式；
+       换行、水印卡、原图配色等既有链路照常按 styleKey 走。 */
+    /* 【图 1｜Pasangan Pilihan Sang Alfa】霓虹粉手写
+       造型：细长连笔手写（Allura）+ skew 右倾；渐变：白心 → 亮粉 → 玫红纵向；
+       描边：白色亮边 + 深玫红细勾线；发光：大半径洋红外发光 + halo 柔边；
+       排版：两行错落，下排更大；装饰：粉色飞白长尾 + 少量心形/星点。 */
+    neon_script: { name: '霓虹粉手写（粉白渐变 + 强发光 + 飞白长尾）', w: 1700, h: 860, decoAuto: true,
+      lines: [
+        { f: 'Allura', c: 'neonScript', s: 182, cy: 230, skew: 0.16, sw1: 0.030, sw2: 0.010, halo: 'rgba(255,96,186,.60)',
+          strokeC1: 'rgba(255,255,255,.97)', strokeC2: 'rgba(150,8,78,.92)',
+          shadowCol: 'rgba(255,44,158,.96)', shadowBlur: 46, shadowX: 0, shadowY: 0 },
+        { f: 'Allura', c: 'neonScriptHot', s: 246, cy: 565, skew: 0.16, sw1: 0.030, sw2: 0.010, halo: 'rgba(255,96,186,.60)',
+          strokeC1: 'rgba(255,255,255,.97)', strokeC2: 'rgba(150,8,78,.92)',
+          shadowCol: 'rgba(255,44,158,.96)', shadowBlur: 52, shadowX: 0, shadowY: 0 }
+      ],
+      sparkles: [[250, 120, 15, '#ffe6f6'], [1420, 155, 18, '#ffd2ec'], [1520, 660, 12, '#ffe6f6'], [170, 640, 11, '#ffd2ec']],
+      back: function (ctx, W, H) { sunDisc(ctx, W * 0.5, H * 0.46, H * 0.44, 'rgba(255,90,180,.12)', 'rgba(255,40,150,.02)'); },
+      deco: function (ctx, W, H) {
+        swash(ctx, [W * 0.10, H * 0.905], [W * 0.30, H * 0.965], [W * 0.52, H * 0.875], [W * 0.90, H * 0.915],
+          'rgba(255,74,172,.92)', 12, 2.0);
+        swash(ctx, [W * 0.18, H * 0.935], [W * 0.38, H * 0.985], [W * 0.60, H * 0.905], [W * 0.86, H * 0.945],
+          'rgba(255,255,255,.78)', 4, 1.2);
+        heart(ctx, W * 0.925, H * 0.145, H * 0.018, '#ff8ec9');
+      } },
+
+    /* 【图 2｜Strategy System】金粉综艺四层混排
+       造型：金箔衬线立体主字 + 玫红衬线立体副字 + 粉色连笔 + 金/粉分词底行；
+       描边/阴影：深棕与深玫红双描边 + 硬投影 + extrude 厚度；
+       装饰：皇冠、卷草、心形、底部飘带与星芒。可复用要点 = 多字体分层 + 逐词换色。 */
+    strategy_gold: { name: '金粉综艺（金箔立体 + 玫红立体 + 丝带心饰）', w: 1700, h: 1120, decoAuto: true,
+      lines: [
+        { f: 'CinzelDeco', c: 'strategyGold', s: 188, cy: 190, sw1: 0.052, sw2: 0.014,
+          strokeC1: 'rgba(84,44,4,.95)', strokeC2: 'rgba(255,246,196,.90)',
+          shadowCol: 'rgba(48,22,2,.75)', shadowBlur: 12, shadowX: 6, shadowY: 10,
+          extrude: { d: 5, x: 3.2, y: 4.6, fill: 'rgba(96,50,4,.95)', stroke: 'rgba(96,50,4,.95)' } },
+        { f: 'Playfair', c: 'strategyPink', s: 172, cy: 445, sw1: 0.050, sw2: 0.014,
+          strokeC1: 'rgba(255,240,250,.96)', strokeC2: 'rgba(96,6,52,.95)',
+          shadowCol: 'rgba(70,4,40,.70)', shadowBlur: 12, shadowX: 6, shadowY: 10,
+          extrude: { d: 5, x: 3.2, y: 4.6, fill: 'rgba(112,10,62,.95)', stroke: 'rgba(112,10,62,.95)' } },
+        { f: 'Allura', c: 'strategyPink', s: 138, cy: 675, sw1: 0.022, sw2: 0.008,
+          strokeC1: 'rgba(255,240,250,.96)', shadowCol: 'rgba(90,8,52,.60)', shadowBlur: 14, shadowX: 3, shadowY: 6 },
+        { f: 'Playfair', c: 'strategyCream', s: 130, cy: 905, sw1: 0.042, sw2: 0.012,
+          wordColors: ['strategyGold', 'strategyPink', 'strategyCream', 'strategyPink', 'strategyGold'],
+          strokeC1: 'rgba(255,250,235,.98)', strokeC2: 'rgba(96,44,4,.90)',
+          shadowCol: 'rgba(48,22,2,.60)', shadowBlur: 10, shadowX: 5, shadowY: 9 }
+      ],
+      sparkles: [[210, 90, 20, '#fff2b8'], [1480, 110, 22, '#fff2b8'], [1560, 470, 15, '#ffe0f0'],
+                 [130, 500, 14, '#ffe0f0'], [860, 40, 12, '#ffffff'], [1320, 980, 13, '#fff2b8']],
+      back: function (ctx, W, H) { sunDisc(ctx, W * 0.5, H * 0.42, H * 0.42, 'rgba(255,200,90,.06)', 'rgba(255,90,170,.04)'); },
+      deco: function (ctx, W, H) {
+        ctx.save(); ctx.translate(W * 0.115, H * 0.085); ctx.rotate(-0.20);
+        crown(ctx, 0, 0, W * 0.072, '#fff3b0', '#e8a91e'); ctx.restore();
+        filigree(ctx, W * 0.075, H * 0.36, W * 0.15, 'rgba(240,190,92,.85)', false);
+        filigree(ctx, W * 0.925, H * 0.36, W * 0.15, 'rgba(240,190,92,.85)', true);
+        heart(ctx, W * 0.885, H * 0.245, H * 0.020, '#ff5f9e');
+        heart(ctx, W * 0.075, H * 0.735, H * 0.016, '#ff8ec0');
+        swash(ctx, [W * 0.10, H * 0.975], [W * 0.34, H * 0.995], [W * 0.62, H * 0.945], [W * 0.90, H * 0.965],
+          'rgba(240,190,92,.92)', 11, 2.0);
+      } },
+
+    /* 【图 3｜I Can Hear the Five Royal Cubs' Thoughts】童话四色
+       造型：奶油斜体衬线引题 + 琥珀金/翠绿分词主行 + 银白大字收尾；
+       描边：白高光 + 深棕/深蓝勾线；装饰：皇冠、爪印、星光、卷草光轨。
+       可复用要点 = wordColors 在同排内实现「金词 + 绿词」。 */
+    royal_cubs: { name: '童话金绿银（奶油衬线 + 琥珀金 + 翠绿 + 银白）', w: 1850, h: 1000, decoAuto: true,
+      lines: [
+        { f: 'Playfair', c: 'storyCream', s: 112, cy: 160, skew: 0.14, sw1: 0.020, sw2: 0,
+          strokeC1: 'rgba(90,58,18,.70)', shadowCol: 'rgba(60,40,10,.45)', shadowBlur: 10, shadowX: 2, shadowY: 5 },
+        { f: 'CinzelDeco', c: 'storyAmber', s: 170, cy: 445, sw1: 0.048, sw2: 0.012,
+          wordColors: ['storyAmber', 'storyAmber', 'storyEmerald', 'storyAmber'],
+          strokeC1: 'rgba(255,246,214,.96)', strokeC2: 'rgba(92,50,6,.90)',
+          shadowCol: 'rgba(56,30,4,.60)', shadowBlur: 14, shadowX: 4, shadowY: 9 },
+        { f: 'Playfair', c: 'storySilver', s: 190, cy: 760, skew: 0.10, sw1: 0.036, sw2: 0.010,
+          strokeC1: 'rgba(238,248,255,.96)', strokeC2: 'rgba(38,62,92,.90)',
+          shadowCol: 'rgba(20,40,70,.55)', shadowBlur: 16, shadowX: 4, shadowY: 9 }
+      ],
+      sparkles: [[230, 100, 14, '#fff3c8'], [1420, 120, 18, '#e9f4ff'], [1540, 470, 13, '#fff3c8'],
+                 [150, 500, 12, '#e9f4ff'], [850, 60, 11, '#ffffff'], [1220, 900, 12, '#fff3c8']],
+      back: function (ctx, W, H) { sunDisc(ctx, W * 0.5, H * 0.44, H * 0.42, 'rgba(120,160,230,.10)', 'rgba(180,140,230,.04)'); },
+      deco: function (ctx, W, H) {
+        crown(ctx, W * 0.5, H * 0.065, W * 0.062, '#fff6d0', '#e9c05a');
+        paw(ctx, W * 0.5, H * 0.945, W * 0.024, '#f3c94e');
+        glowStreak(ctx, [W * 0.06, H * 0.90], [W * 0.20, H * 0.96], [W * 0.32, H * 0.86], [W * 0.42, H * 0.93],
+          'rgba(255,224,150,.65)', 4);
+        glowStreak(ctx, [W * 0.94, H * 0.90], [W * 0.80, H * 0.96], [W * 0.68, H * 0.86], [W * 0.58, H * 0.93],
+          'rgba(255,224,150,.65)', 4);
+      } },
+
+    /* 【图 4｜My Lord from Hell】银白血红双层
+       造型：冷银斜切衬线 + 小白连笔连接词 + 血红立体主字；
+       渐变：银白多段金属高光 / 血红明暗多段；描边：深色主边 + 白高光内边；
+       阴影：深红硬挤出。装饰极简，靠明暗对比；可复用要点 = skew 斜切 + extrude。 */
+    silver_hell: { name: '银白血红（斜切银衬线 + 血红立体主字）', w: 1600, h: 900, decoAuto: true,
+      lines: [
+        { f: 'Playfair', c: 'hellSilver', s: 186, cy: 210, skew: 0.20, sw1: 0.030, sw2: 0.010,
+          strokeC1: 'rgba(20,28,40,.90)', strokeC2: 'rgba(255,255,255,.80)',
+          shadowCol: 'rgba(10,16,26,.70)', shadowBlur: 16, shadowX: 5, shadowY: 10 },
+        { f: 'Allura', c: 'hellSilver', s: 90, cy: 430, sw1: 0.016, sw2: 0,
+          strokeC1: 'rgba(255,255,255,.85)', shadowCol: 'rgba(10,16,26,.60)', shadowBlur: 10, shadowX: 2, shadowY: 5 },
+        { f: 'Playfair', c: 'hellRed', s: 236, cy: 690, skew: 0.14, sw1: 0.036, sw2: 0.012,
+          strokeC1: 'rgba(58,4,10,.95)', strokeC2: 'rgba(255,214,200,.85)',
+          shadowCol: 'rgba(40,2,6,.85)', shadowBlur: 16, shadowX: 7, shadowY: 12,
+          extrude: { d: 5, x: 3.4, y: 5.2, fill: 'rgba(74,4,12,.96)', stroke: 'rgba(74,4,12,.96)' } }
+      ],
+      sparkles: [[1380, 150, 13, '#eef4fb'], [230, 620, 11, '#ffe0d8']],
+      deco: function (ctx, W, H) {
+        glowStreak(ctx, [W * 0.02, H * 0.20], [W * 0.16, H * 0.42], [W * 0.28, H * 0.24], [W * 0.40, H * 0.48],
+          'rgba(220,235,255,.28)', 3);
+        glowStreak(ctx, [W * 0.98, H * 0.78], [W * 0.84, H * 0.90], [W * 0.72, H * 0.76], [W * 0.60, H * 0.94],
+          'rgba(255,120,100,.32)', 3);
+      } },
+
+    /* 【图 5｜The Abandoned-Wife's Revenge】金玫瑰 + 血红连笔
+       造型：两行金箔衬线（白高光 + 深金勾边）+ 超大红色连笔主字；
+       发光：红色 halo + 彩色软阴影；装饰：白玫瑰、水滴宝石吊坠、卷草、金飘带。 */
+    rose_revenge: { name: '金玫瑰复仇（金箔衬线 + 血红连笔 + 宝石吊坠）', w: 1700, h: 1020, decoAuto: true,
+      lines: [
+        { f: 'CinzelDeco', c: 'revengeGold', s: 122, cy: 155, sw1: 0.040, sw2: 0.012,
+          strokeC1: 'rgba(86,48,6,.95)', strokeC2: 'rgba(255,248,214,.90)',
+          shadowCol: 'rgba(50,26,4,.60)', shadowBlur: 12, shadowX: 3, shadowY: 7 },
+        { f: 'CinzelDeco', c: 'revengeGold', s: 158, cy: 385, sw1: 0.044, sw2: 0.014,
+          strokeC1: 'rgba(86,48,6,.95)', strokeC2: 'rgba(255,248,214,.90)',
+          shadowCol: 'rgba(50,26,4,.60)', shadowBlur: 12, shadowX: 4, shadowY: 8 },
+        { f: 'GreatVibes', c: 'revengeRed', s: 292, cy: 745, sw1: 0.030, sw2: 0.010, halo: 'rgba(255,70,70,.42)',
+          strokeC1: 'rgba(255,240,238,.96)', strokeC2: 'rgba(104,4,16,.95)',
+          shadowCol: 'rgba(180,10,28,.80)', shadowBlur: 26, shadowX: 4, shadowY: 10 }
+      ],
+      sparkles: [[220, 120, 16, '#fff4d0'], [1460, 150, 20, '#fff4d0'], [1540, 700, 13, '#ffe0d8'],
+                 [150, 720, 12, '#fff4d0'], [880, 60, 11, '#ffffff']],
+      deco: function (ctx, W, H) {
+        whiteRose(ctx, W * 0.085, H * 0.735, H * 0.075);
+        filigree(ctx, W * 0.10, H * 0.90, W * 0.16, 'rgba(226,180,84,.85)', false);
+        filigree(ctx, W * 0.90, H * 0.90, W * 0.16, 'rgba(226,180,84,.85)', true);
+        gemDrop(ctx, W * 0.30, H * 0.905, H * 0.014, '#ef6b86');
+        gemDrop(ctx, W * 0.70, H * 0.905, H * 0.014, '#ef6b86');
+        swash(ctx, [W * 0.20, H * 0.965], [W * 0.40, H * 0.995], [W * 0.62, H * 0.935], [W * 0.84, H * 0.965],
+          'rgba(214,158,52,.90)', 9, 1.8);
+      } },
+
+    /* 【图 6｜Three Heirs Chasing the Same Omega】金粉丝带
+       造型：金箔衬线主行 + 粉缎横幅上的深粉连笔 + 玫瑰金超大连笔主字；
+       渐变：金/玫瑰金多段高光；装饰：皇冠、心形、粉色卷草光环、长飘带。
+       可复用要点 = decoUnder 先画缎带、文字后压，保证层次不遮字。 */
+    three_heirs: { name: '金粉丝带（金箔衬线 + 粉缎横幅 + 玫瑰金连笔）', w: 1700, h: 1020, decoAuto: true,
+      lines: [
+        { f: 'CinzelDeco', c: 'heirGold', s: 178, cy: 205, sw1: 0.046, sw2: 0.012,
+          strokeC1: 'rgba(86,48,6,.95)', strokeC2: 'rgba(255,248,214,.90)',
+          shadowCol: 'rgba(50,26,4,.62)', shadowBlur: 14, shadowX: 4, shadowY: 9 },
+        { f: 'Allura', c: 'heirInk', s: 108, cy: 480, sw1: 0.016, sw2: 0,
+          strokeC1: 'rgba(255,246,250,.90)', shadowCol: 'rgba(90,8,50,.45)', shadowBlur: 8, shadowX: 2, shadowY: 4 },
+        { f: 'GreatVibes', c: 'heirRose', s: 288, cy: 765, sw1: 0.030, sw2: 0.010, halo: 'rgba(255,190,220,.50)',
+          strokeC1: 'rgba(255,248,252,.96)', strokeC2: 'rgba(118,16,70,.95)',
+          shadowCol: 'rgba(220,60,140,.75)', shadowBlur: 24, shadowX: 4, shadowY: 10 }
+      ],
+      sparkles: [[230, 110, 16, '#fff2d0'], [1450, 130, 20, '#ffe3f0'], [1540, 700, 13, '#fff2d0'],
+                 [150, 720, 12, '#ffe3f0'], [860, 55, 11, '#ffffff']],
+      back: function (ctx, W, H) { sunDisc(ctx, W * 0.5, H * 0.46, H * 0.44, 'rgba(255,170,205,.10)', 'rgba(255,120,180,.02)'); },
+      decoUnder: function (ctx, W, H) {
+        ribbon(ctx, W * 0.5, H * 0.47, W * 0.62, H * 0.105, '#ffd7e9', '#f48fbd', 'rgba(255,255,255,.75)');
+      },
+      deco: function (ctx, W, H) {
+        crown(ctx, W * 0.5, H * 0.062, W * 0.062, '#fff3c8', '#e7b845');
+        heart(ctx, W * 0.895, H * 0.735, H * 0.032, '#ff8ec4');
+        glowStreak(ctx, [W * 0.03, H * 0.22], [W * 0.14, H * 0.52], [W * 0.24, H * 0.28], [W * 0.36, H * 0.56],
+          'rgba(255,150,200,.55)', 5);
+        glowStreak(ctx, [W * 0.97, H * 0.22], [W * 0.86, H * 0.52], [W * 0.76, H * 0.28], [W * 0.64, H * 0.56],
+          'rgba(255,150,200,.55)', 5);
+        swash(ctx, [W * 0.16, H * 0.955], [W * 0.36, H * 0.99], [W * 0.60, H * 0.93], [W * 0.88, H * 0.965],
+          'rgba(244,143,189,.90)', 10, 1.8);
+      } },
+
+    /* 【图 7 / 8｜Vor mir auf den Knien（同一张图，合并为一款）】纯白笔刷
+       造型：白色斜切衬线引题 + 两侧短横线的小字 + 超大白色连笔主字；
+       渐变：白 → 冷灰极淡；描边：极细冷灰边保证透明底可读；
+       排版：宽字距小字 + 大字拖长飞白；可复用要点 = 单色 + swash 长尾 + rule 对称线。 */
+    white_script: { name: '纯白笔刷（斜切衬线 + 大字连笔 + 长飞白）', w: 1700, h: 880, decoAuto: true,
+      lines: [
+        { f: 'Playfair', c: 'scriptWhite', s: 120, cy: 175, skew: 0.22, sw1: 0.014, sw2: 0,
+          strokeC1: 'rgba(28,36,48,.55)', shadowCol: 'rgba(10,16,26,.55)', shadowBlur: 10, shadowX: 2, shadowY: 5 },
+        { f: 'Playfair', c: 'scriptGrey', s: 62, cy: 340, ls: 8, sw1: 0.010, sw2: 0,
+          strokeC1: 'rgba(28,36,48,.50)', shadowCol: 'rgba(10,16,26,.50)', shadowBlur: 8, shadowX: 1, shadowY: 3 },
+        { f: 'GreatVibes', c: 'scriptWhite', s: 252, cy: 630, skew: 0.10, sw1: 0.016, sw2: 0,
+          strokeC1: 'rgba(255,255,255,.96)', strokeC2: 'rgba(28,36,48,.45)',
+          shadowCol: 'rgba(10,16,26,.55)', shadowBlur: 14, shadowX: 3, shadowY: 7 }
+      ],
+      sparkles: [],
+      deco: function (ctx, W, H) {
+        rule(ctx, W * 0.26, H * 0.385, W * 0.085, 'rgba(255,255,255,.85)', 2);
+        rule(ctx, W * 0.74, H * 0.385, W * 0.085, 'rgba(255,255,255,.85)', 2);
+        swash(ctx, [W * 0.06, H * 0.885], [W * 0.30, H * 0.955], [W * 0.58, H * 0.855], [W * 0.95, H * 0.905],
+          'rgba(255,255,255,.95)', 10, 1.6);
+        swash(ctx, [W * 0.12, H * 0.915], [W * 0.34, H * 0.97], [W * 0.62, H * 0.885], [W * 0.90, H * 0.93],
+          'rgba(220,230,242,.55)', 3, 1.0);
+      } },
+
+    /* 【参考图｜The Hockey Prince Is a Girl】冰球王子
+       造型：GreatVibes 粗笔刷手写，字形向右上扬、逐行轻微反向倾斜形成错落；
+       渐变：冷白 → 冰蓝（Prince）→ 荧光粉（Girl）—— 按行换色，不用逐词换色；
+       描边/发光：参考图无深色硬边，改用「淡冰蓝宽描边当轮廓光 + 同色外晕」，
+                 阴影为低饱和深蓝，只做压暗不抢亮；
+       排版：四行斜向阶梯（The Hockey 左上 → Prince 右上 → Is a 左下 → Girl 右下放大）；
+       装饰：冰蓝皇冠压住 Prince 顶部、The 右侧小球杆、Girl 下方粉色飞白双笔刷、冷蓝/粉双色柔光。 */
+    hockey_prince: { name: '冰球王子（冷白笔刷 + 冰蓝 + 荧光粉 + 冰冠）', w: 1780, h: 1080, decoAuto: true,
+      back: function (ctx, W, H) {
+        var g1 = ctx.createRadialGradient(W * 0.66, H * 0.30, 0, W * 0.66, H * 0.30, W * 0.44);
+        g1.addColorStop(0, 'rgba(70,175,245,.15)'); g1.addColorStop(1, 'rgba(70,175,245,0)');
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+        var g2 = ctx.createRadialGradient(W * 0.70, H * 0.86, 0, W * 0.70, H * 0.86, W * 0.36);
+        g2.addColorStop(0, 'rgba(255,80,165,.13)'); g2.addColorStop(1, 'rgba(255,80,165,0)');
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      },
+      lines: [
+        { f: 'GreatVibes', c: 'iceWhite', s: 220, cy: 175, dx: -300, tilt: -4, sw1: 0.030, sw2: 0,
+          strokeC1: 'rgba(214,240,255,.72)',
+          shadowCol: 'rgba(16,52,92,.55)', shadowBlur: 20, shadowX: 2, shadowY: 7 },
+        { f: 'GreatVibes', c: 'iceBlue', s: 272, cy: 400, dx: 330, tilt: 2.5, sw1: 0.030, sw2: 0,
+          halo: 'rgba(96,200,255,.40)', strokeC1: 'rgba(238,252,255,.86)',
+          shadowCol: 'rgba(10,64,124,.6)', shadowBlur: 26, shadowX: 3, shadowY: 9 },
+        { f: 'GreatVibes', c: 'iceWhite', s: 110, cy: 720, dx: -210, tilt: -1.5, sw1: 0.028, sw2: 0,
+          strokeC1: 'rgba(214,240,255,.70)',
+          shadowCol: 'rgba(16,52,92,.5)', shadowBlur: 16, shadowX: 2, shadowY: 6 },
+        { f: 'GreatVibes', c: 'icePink', s: 262, cy: 880, dx: 255, tilt: 2, sw1: 0.028, sw2: 0,
+          halo: 'rgba(255,90,170,.38)', strokeC1: 'rgba(255,236,247,.86)',
+          shadowCol: 'rgba(122,4,62,.55)', shadowBlur: 24, shadowX: 3, shadowY: 8 }
+      ],
+      sparkles: [[300, 250, 12, 'rgba(214,244,255,.92)'], [1540, 610, 10, 'rgba(190,236,255,.85)'],
+                 [960, 1002, 9, 'rgba(255,190,220,.88)']],
+      decoUnder: function (ctx, W, H) {
+        /* Girl 下方的粉色飞白笔刷（两笔叠出干刷边缘） */
+        swash(ctx, [W * 0.47, H * 0.952], [W * 0.58, H * 0.938], [W * 0.76, H * 0.984], [W * 0.87, H * 0.940],
+          'rgba(255,72,155,.95)', 15, 5.5);
+        swash(ctx, [W * 0.50, H * 0.978], [W * 0.61, H * 0.966], [W * 0.79, H * 0.998], [W * 0.86, H * 0.966],
+          'rgba(255,160,205,.6)', 7, 2.5);
+      },
+      deco: function (ctx, W, H) {
+        crownIce(ctx, W * 0.720, H * 0.190, W * 0.055, '#f4fdff', '#63c4f2');
       } }
   };
   // 艺术化参数：轻微倾斜、水平错落、手绘笔触下划线
@@ -5450,6 +5851,15 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     editorial: { tilt: 0, offset: 0 },
     comic_burst: { tilt: 1.2, offset: 10 },
     glitch_rgb: { tilt: 0.5, offset: 6 },
+    /* 第七批参考图复刻：倾斜幅度 / 水平错落 */
+    neon_script: { tilt: 2.6, offset: 18 },
+    strategy_gold: { tilt: 1.0, offset: 8 },
+    royal_cubs: { tilt: 0.8, offset: 6 },
+    silver_hell: { tilt: 1.2, offset: 10 },
+    rose_revenge: { tilt: 1.4, offset: 12 },
+    three_heirs: { tilt: 1.0, offset: 8 },
+    white_script: { tilt: 1.6, offset: 12 },
+    hockey_prince: { tilt: 2.2, offset: 26 }
   };
   Object.keys(ART).forEach(function (key) { Object.assign(STYLES[key], ART[key]); });
 
@@ -5552,12 +5962,26 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       if (boxMode) MAXW = Math.max(280, Math.round(opt.boxW) - PAD * 2);       // 文本框内边距固定，行宽 = 框宽 - 2*PAD
       else if (opt && opt.wrapMax) MAXW = Math.max(420, Math.round(opt.wrapMax));  // 卡片自动换行：收窄行宽，强制折行
       else if (opt && opt.maxW) MAXW = Math.max(MAXW, opt.maxW);              // 水印卡要“按用户换行”，不许再自动折行
+      /* 文本框模式：若单个单词本身就比行宽还宽，统一按「最长单词」收字号，
+         避免折行时把 Prince 这类单词拦腰截断；非文本框模式 boxFit 恒为 1，不影响原有排版 */
+      var boxFit = 1;
+      if (boxMode) {
+        for (var bi = 0; bi < parts.length; bi++) {
+          var brl = st.lines[Math.min(bi, M - 1)], bsz = brl.s || 150;
+          var toks = String(parts[bi]).split(/\s+/);
+          for (var ti = 0; ti < toks.length; ti++) {
+            if (!toks[ti]) continue;
+            var twi = inkMetrics(measure, toks[ti], bsz, brl.f).w;
+            if (twi > MAXW) boxFit = Math.min(boxFit, MAXW / twi);
+          }
+        }
+      }
       function buildRows(scale) {
         var rs = [];
         for (var i = 0; i < parts.length; i++) {
           var role = st.lines[Math.min(i, M - 1)];
           /* 文本框模式：字号恒定，不随行数/字数变化，宽度变化只影响折行 */
-          var base = (role.s || 150) * (boxMode ? 1 : (parts.length > M ? Math.max(0.66, M / parts.length) : 1)) * scale;
+          var base = (role.s || 150) * boxFit * (boxMode ? 1 : (parts.length > M ? Math.max(0.66, M / parts.length) : 1)) * scale;
           var wrapped = wrapLine(measure, parts[i], role.f, base, MAXW);
           for (var j = 0; j < wrapped.length; j++) {
             rs.push({ text: wrapped[j], role: role, size: j === 0 ? base : Math.round(base * 0.92), part: i });
@@ -5588,8 +6012,13 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       var usePreset = !boxMode && (N0 === parts.length && N0 === M);
       for (var k0 = 0; k0 < N0; k0++) {
         var t0 = ((k0 * 37 + 13) % 100) / 100;
-        rows[k0].tilt = (st.tilt || 0) * (t0 - 0.5) * 2 * (N0 > 3 ? 0.45 : 1);
-        rows[k0].dx = (st.offset || 0) * (k0 % 2 ? 1 : -1) * (0.6 + 0.4 * t0) * (usePreset ? 1 : 0.4);
+        rows[k0].tilt = (usePreset && rows[k0].role.tilt !== undefined)
+          ? rows[k0].role.tilt
+          : (st.tilt || 0) * (t0 - 0.5) * 2 * (N0 > 3 ? 0.45 : 1);
+        /* 模板可用 role.dx / role.tilt 精确定位（逐行错落排版）；未定义时沿用 offset 自动交错 */
+        rows[k0].dx = (usePreset && rows[k0].role.dx !== undefined)
+          ? rows[k0].role.dx
+          : (st.offset || 0) * (k0 % 2 ? 1 : -1) * (0.6 + 0.4 * t0) * (usePreset ? 1 : 0.4);
       }
       function measureRows() {
         var tot = 0, mw = 0;
