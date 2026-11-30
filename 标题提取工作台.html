@@ -394,10 +394,6 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
     <div class="pad">
       <div class="dz">
         <textarea id="designText" rows="2" placeholder="标题文字（换行 = 一行）例如：The Rose Pact:&#10;Mr. Walker's Ambitious Bride" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;line-height:1.5;resize:none;outline:none"></textarea>
-        <div class="dz-row" style="grid-template-columns:minmax(0,1fr) auto;gap:6px">
-          <input id="styleSearch" type="search" autocomplete="off" placeholder="🔍 检索模板：名称 / 标签 / 分类 / 键名" style="height:26px;min-width:0;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font:inherit;font-size:11.5px;outline:none">
-          <span class="v" id="styleHit" style="font:10.5px ui-monospace,Consolas,monospace;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:3px 6px;white-space:nowrap">45 款</span>
-        </div>
         <details id="styleMetaBox" class="tips-box" style="margin:0">
           <summary id="styleMetaHead">模板说明</summary>
           <div id="styleMeta" class="tips" style="white-space:pre-line;margin:0;padding:0 0 8px"></div>
@@ -420,6 +416,7 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         </optgroup>
         <optgroup label="🍬 现言 · 甜宠 · 婚礼">
           <option value="bff_crush" data-cat="现言 / 甜宠 / 闺蜜 · GL" data-tags="细连笔花体,香槟金立体,三行居中,白副标">【现言·甜宠】闺蜜心动（粉细花体 + 香槟金立体 + 白副标）</option>
+          <option value="ceo_farm_bride" data-cat="现言 / 甜宠 / 霸总 / 农场 · 新娘" data-tags="金黄冠冕,粉缎横幅,珊瑚粉连笔,农场小鹅">【现言·甜宠】CEO 农场新娘（金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔）</option>
           <option value="husky_plush">冰雪金卷（冰霜衬线 + 金花体 + 毛绒白字）</option>
           <option value="twin_rose" selected>双生玫瑰（奶油金粉渐变 + 金描边 + 暖光晕）</option>
           <option value="swim_rival">泳池撞色（珊瑚红 × 水蓝笔刷 + 水花）</option>
@@ -660,10 +657,11 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <b>残底最后一道</b>：开「修补笔刷」，模式选 <b>「只擦相近色」</b>，在残底上拖 —— 它只吃掉跟落笔处同色的像素，旁边的字不会被削；容差滑杆控制“吃多宽”。<br>
         <b>配色识别</b>：抠完会自动提取标题的 5 个主色（左栏色块），点<b>「沿用原图配色重绘」</b>即可把这套颜色套到糖果贴纸风格上，输出永远干净。<br>
         <b>排版</b>：长标题<b>自动换行且绝不重叠</b>（先量真实字形墨迹高度，再定画布与行距），标点、引号、破折号原样保留，只在单词 / 汉字之间断行；点<b>「沿用原图配色重绘」</b>会取上一张图的标题色套进糖果贴纸风格，背景一定干净。<br>
-        <b>设计风格</b>：45 种预设按题材分成 8 组（短剧封面 / 现言甜宠 / 古言宫廷 / 都市霸总 / 悬疑灵异 / 科幻末世赛博 / 喜剧男频 / 通用），每个模板名后都标注了适用题材；长标题自动换行且不重叠，标点引号原样保留。参数会自动记住。<br>
+        <b>设计风格</b>：46 种预设按题材分成 8 组（短剧封面 / 现言甜宠 / 古言宫廷 / 都市霸总 / 悬疑灵异 / 科幻末世赛博 / 喜剧男频 / 通用），每个模板名后都标注了适用题材；长标题自动换行且不重叠，标点引号原样保留。参数会自动记住。<br>
         <b>第七批参考图复刻</b>：短剧封面组新增 7 款（霓虹粉手写 / 金粉综艺 / 童话金绿银 / 银白血红 / 金玫瑰复仇 / 金粉丝带 / 纯白笔刷），对应 8 张参考图中的 7 种风格（末两张为同一张图）；每款配色、描边、发光、层次排版与装饰均为独立配置，不影响原有 32 款。<br>
         <b>第九批参考图复刻</b>：新增 4 款（【日式·喜剧】樱粉手刷 /【末世·暗黑】血爪女王 /【现言·甜宠】闺蜜心动 /【霸总·禁欲】红绸唯一），按语义分别归入喜剧男频、科幻末世、现言甜宠、都市霸总四组；名称前缀的【】即分类标签，每款均配独立的渐变、描边、发光、装饰与字号层级。<br>
-        <b>模板检索与参数说明</b>：③ 花字设计上方的检索框支持按<b>名称 / 分类 / 标签 / 键名 / 参数</b>过滤下拉，右侧显示命中数；点开下方「模板说明」可查看当前模板的分类、标签、设计说明与绘制参数。外部脚本可调用 <code>window.TitleWorkbench.searchStyles('末世')</code> 与 <code>styleMeta</code> 取得结构化元数据，便于快速调用与二次复用。<br>
+        <b>第十批参考图复刻</b>：新增 1 款（【现言·甜宠】CEO 农场新娘），归入现言甜宠组；复刻金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔的四层错落构图，含金黄四角星、黄色弧线、农场小鹅与纸飞机装饰，配色、字号层级与装饰均为独立配置，不影响原有 45 款。<br>
+        <b>模板说明</b>：点开 ③ 花字设计下方的「模板说明」可查看当前模板的分类、标签、设计说明与绘制参数；每款模板的题材标签已直接写在下拉选项名称中，新增模板会自动归入对应分组。<br>
         <b>隐私</b>：所有计算都在浏览器本地完成，图片不会离开这台电脑。
         </div>
       </details>
@@ -3955,13 +3953,10 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     if ($('scale')) $('scale').addEventListener('change', function () { saveSettings(); if (state.src) run(); });
   }
   function bind() {
-    /* 模板检索 + 参数说明（第九批）：初始化时恢复全部选项并显示当前模板元数据 */
-    if ($('styleSearch')) {
-      $('styleSearch').addEventListener('input', function () { styleFilter(this.value); });
-      $('designStyle').addEventListener('change', function () { styleMetaShow(this.value); });
-      styleMetaShow($('designStyle').value);
-      styleFilter('');
-    }
+    /* 下拉与 STYLES 保持同源；「模板说明」随选中项刷新 */
+    syncStyleOptions();
+    $('designStyle').addEventListener('change', function () { styleMetaShow(this.value); });
+    styleMetaShow($('designStyle').value);
     $('drop').addEventListener('click', function () { $('file').click(); });
     $('file').addEventListener('change', function (e) { handleFile(e.target.files[0]); });
     ['dragenter', 'dragover'].forEach(function (ev) {
@@ -4017,6 +4012,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         apoc_queen: 'Apocalypse Reborn:\nFrom Freeloader to\nLethal Queen',
         bff_crush: 'Bestfriend\nCrush\nA Gay Romance',
         crave_ribbon: 'The Only Boy\nHe Craves',
+        ceo_farm_bride: "The\nCEO's\nFarm Girl\nBride",
         pop_bold: 'My Grumpy Boss\nIs a Secret Softie',
         neon_glow: 'MIDNIGHT PROTOCOL\nA Detective Novel',
         cold_mist: 'The Silent Patient\nNobody Believed Her',
@@ -5162,6 +5158,66 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     }
     ctx.restore();
   }
+  /* ===== 第十批参考图复刻配色：金黄 / 奶油白 / 珊瑚粉（The CEO's Farm Girl Bride） ===== */
+  PAL.farmGold  = [[0, '#fff6c9'], [0.26, '#ffd95e'], [0.58, '#f7b41f'], [0.84, '#e08b06'], [1, '#a85c04']];
+  PAL.farmIvory = [[0, '#ffffff'], [0.42, '#fffaf0'], [0.78, '#fbeed8'], [1, '#ead7b4']];
+  PAL.farmCoral = [[0, '#ffe4ee'], [0.28, '#ff9fbd'], [0.62, '#f5688f'], [0.86, '#e23f72'], [1, '#b82056']];
+  STROKE.farmGold = 'rgba(92,52,4,.94)';   SHADOW.farmGold = 'rgba(70,38,4,.6)';
+  STROKE.farmIvory = 'rgba(120,74,30,.72)'; SHADOW.farmIvory = 'rgba(60,34,12,.4)';
+  STROKE.farmCoral = 'rgba(255,255,255,.96)'; SHADOW.farmCoral = 'rgba(150,24,72,.55)';
+
+  /* ===== 第十批专用装饰：手绘粉缎横幅 / 农场小鹅 / 纸飞机（纯新增） ===== */
+  function farmBanner(ctx, cx, cy, w, h) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-2.2 * Math.PI / 180);
+    var g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    g.addColorStop(0, '#ff9fbd'); g.addColorStop(0.48, '#f5688f'); g.addColorStop(1, '#e23f72');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.50, -h * 0.30);
+    ctx.bezierCurveTo(-w * 0.30, -h * 0.56, w * 0.28, -h * 0.52, w * 0.50, -h * 0.26);
+    ctx.bezierCurveTo(w * 0.54, h * 0.08, w * 0.48, h * 0.40, w * 0.46, h * 0.50);
+    ctx.bezierCurveTo(w * 0.10, h * 0.58, -w * 0.24, h * 0.56, -w * 0.49, h * 0.42);
+    ctx.bezierCurveTo(-w * 0.55, h * 0.08, -w * 0.54, -h * 0.10, -w * 0.50, -h * 0.30);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(2, h * 0.045);
+    ctx.beginPath(); ctx.moveTo(-w * 0.44, -h * 0.34);
+    ctx.bezierCurveTo(-w * 0.20, -h * 0.48, w * 0.24, -h * 0.46, w * 0.44, -h * 0.26); ctx.stroke();
+    ctx.strokeStyle = 'rgba(150,24,72,.35)'; ctx.lineWidth = Math.max(1, h * 0.03);
+    ctx.beginPath(); ctx.moveTo(-w * 0.42, h * 0.40);
+    ctx.bezierCurveTo(-w * 0.10, h * 0.50, w * 0.20, h * 0.50, w * 0.42, h * 0.42); ctx.stroke();
+    ctx.restore();
+  }
+  function farmGoose(ctx, cx, cy, s) {
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = 'rgba(120,80,20,.55)'; ctx.lineWidth = Math.max(1, s * 0.045);
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.95, s * 0.62, -0.12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.82, -s * 0.18); ctx.lineTo(-s * 1.42, -s * 0.52);
+    ctx.lineTo(-s * 1.18, -s * 0.02); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.50, -s * 0.18);
+    ctx.bezierCurveTo(s * 0.72, -s * 0.80, s * 0.60, -s * 1.28, s * 0.92, -s * 1.35);
+    ctx.lineTo(s * 1.02, -s * 1.05);
+    ctx.bezierCurveTo(s * 0.80, -s * 0.95, s * 0.86, -s * 0.45, s * 0.82, -s * 0.08);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s * 0.98, -s * 1.42, s * 0.26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#f6a623';
+    ctx.beginPath(); ctx.moveTo(s * 1.20, -s * 1.46); ctx.lineTo(s * 1.66, -s * 1.34);
+    ctx.lineTo(s * 1.20, -s * 1.24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3a2a18';
+    ctx.beginPath(); ctx.arc(s * 1.06, -s * 1.50, s * 0.045, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#f6a623'; ctx.lineWidth = Math.max(1.5, s * 0.09); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-s * 0.20, s * 0.52); ctx.lineTo(-s * 0.20, s * 0.86);
+    ctx.moveTo(s * 0.28, s * 0.52); ctx.lineTo(s * 0.28, s * 0.86); ctx.stroke();
+    ctx.restore();
+  }
+  function farmPlane(ctx, cx, cy, s) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-18 * Math.PI / 180);
+    ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.strokeStyle = 'rgba(90,60,20,.45)';
+    ctx.lineWidth = Math.max(1, s * 0.04);
+    ctx.beginPath(); ctx.moveTo(-s, -s * 0.62); ctx.lineTo(s, 0); ctx.lineTo(-s, s * 0.62);
+    ctx.lineTo(-s * 0.42, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s, -s * 0.62); ctx.lineTo(-s * 0.42, 0); ctx.lineTo(s, 0); ctx.stroke();
+    ctx.restore();
+  }
   var STYLES = {
     silver_red: { name: '银白花体 + 正红花体', w: 1600, h: 720,
       lines: [{ f: 'GreatVibes', c: 'silver', s: 185, cy: 205, stroke: 6 }, { f: 'GreatVibes', c: 'red', s: 195, cy: 470, stroke: 6 }],
@@ -5935,7 +5991,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
 
     /* ==================================================================
      * 第九批参考图复刻（4 款）：每款自带 meta（分类 / 标签 / 说明 / 参数）
-     * 单一数据源为 STYLES[k].meta，STYLE_META 与检索面板均由此生成。
+     * 单一数据源为 STYLES[k].meta，STYLE_META 与「模板说明」面板均由此生成。
      * ================================================================== */
 
     /* 图 1｜樱粉手刷：日式马克笔粗笔刷，粉→洋红→深玫红，白色速度线 + 波浪号副标 */
@@ -6056,7 +6112,45 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ],
       sparkles: [[300, 200, 11, 'rgba(255,246,232,.9)'], [1500, 420, 10, 'rgba(255,226,220,.85)'],
                  [820, 860, 9, 'rgba(255,246,232,.8)']],
-      decoUnder: function (ctx, W, H) { silkRibbon(ctx, W, H); } }
+      decoUnder: function (ctx, W, H) { silkRibbon(ctx, W, H); } },
+
+    /* 第十批参考图复刻｜The CEO's Farm Girl Bride：金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔 */
+    ceo_farm_bride: { name: '【现言·甜宠】CEO 农场新娘（金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔）', w: 1800, h: 1000, decoAuto: true,
+      meta: {
+        cat: '现言 / 甜宠 / 霸总 / 农场 · 新娘',
+        tags: ['金黄冠冕', '粉缎横幅', '珊瑚粉连笔', '四层错落', '农场小鹅', '参考图复刻'],
+        alias: ['CEO', '农场', '新娘', 'Bride', 'Farm Girl', '甜宠', '霸总', '粉金'],
+        desc: '参考图（The CEO\'s Farm Girl Bride）：四层错落式封面花字。第 1 层奶油白斜衬线小字「The」居左，第 2 层金黄粗衬线「CEO\'s」居右并于上方戴金色皇冠，两层同基线形成左右并排；第 3 层奶油白斜衬线「Farm Girl」压在珊瑚粉手绘横幅上，右侧配白色小鹅；第 4 层珊瑚粉超大连笔「Bride」为视觉中心，带白描边与深粉软影。金黄四角星散布四周，左右各一条黄色弧形速度线托住构图，右上另有纸飞机拼贴。背景为封面照片，模板本身输出透明底。',
+        params: 'w=1800 h=1000；4 行字号 130/250/158/340，cy=250/250/520/795；行 1 dx=-520、行 2 dx=90，Playfair + skew 0.18 斜衬线；行 3 置于 farmBanner(cx=W/2, cy=H*0.52, w=W*0.56, h=H*0.15) 之上；行 4 sw1≈0.020 白边 + sw2≈0.008 深粉勾线 + halo 粉晕；decoUnder 画粉横幅与两条 swash 黄色弧线；deco 画 crown / farmGoose / farmPlane；sparkles 6 处金黄四角星。'
+      },
+      lines: [
+        { f: 'Playfair', c: 'farmIvory', s: 130, cy: 250, dx: -440, tilt: -5, skew: 0.18, sw1: 0.018, sw2: 0.008,
+          strokeC1: 'rgba(120,78,26,.62)', strokeC2: 'rgba(255,252,240,.92)',
+          shadowCol: 'rgba(60,34,10,.45)', shadowBlur: 12, shadowX: 2, shadowY: 6 },
+        { f: 'CinzelDeco', c: 'farmGold', s: 250, cy: 250, dx: 90, tilt: 0, sw1: 0.034, sw2: 0.011,
+          strokeC1: 'rgba(92,52,4,.94)', strokeC2: 'rgba(255,250,214,.92)',
+          shadowCol: 'rgba(70,38,4,.6)', shadowBlur: 20, shadowX: 3, shadowY: 9 },
+        { f: 'Playfair', c: 'farmIvory', s: 158, cy: 520, dx: 0, tilt: -2, skew: 0.14, sw1: 0.016, sw2: 0.007,
+          strokeC1: 'rgba(120,26,62,.72)', strokeC2: 'rgba(255,252,242,.94)',
+          shadowCol: 'rgba(90,12,48,.45)', shadowBlur: 12, shadowX: 2, shadowY: 5 },
+        { f: 'GreatVibes', c: 'farmCoral', s: 340, cy: 795, dx: 0, tilt: -2, sw1: 0.020, sw2: 0.008,
+          strokeC1: 'rgba(255,255,255,.96)', strokeC2: 'rgba(150,24,72,.90)', halo: 'rgba(255,170,200,.45)',
+          shadowCol: 'rgba(140,20,66,.62)', shadowBlur: 26, shadowX: 4, shadowY: 12 }
+      ],
+      sparkles: [[210, 150, 24, '#ffc93c'], [150, 430, 16, '#ffd95e'], [1510, 130, 20, '#ffc93c'],
+                 [1540, 470, 26, '#ffd95e'], [1440, 760, 18, '#ffc93c'], [330, 700, 14, '#ffd95e']],
+      decoUnder: function (ctx, W, H) {
+        farmBanner(ctx, W * 0.5, H * 0.52, W * 0.56, H * 0.15);
+        swash(ctx, [W * 0.02, H * 0.98], [W * 0.13, H * 0.62], [W * 0.01, H * 0.34], [W * 0.15, H * 0.20],
+          'rgba(255,196,50,.92)', 26, 3);
+        swash(ctx, [W * 0.75, H * 0.95], [W * 0.86, H * 1.00], [W * 0.96, H * 0.88], [W * 0.97, H * 0.68],
+          'rgba(255,196,50,.92)', 6, 20);
+      },
+      deco: function (ctx, W, H) {
+        crown(ctx, W * 0.55, H * 0.075, W * 0.085, '#fff3c8', '#f5b81b');
+        farmGoose(ctx, W * 0.86, H * 0.50, W * 0.030);
+        farmPlane(ctx, W * 0.92, H * 0.11, W * 0.032);
+      } }
   };
   // 艺术化参数：轻微倾斜、水平错落、手绘笔触下划线
   var ART = {
@@ -6099,12 +6193,14 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     sakura_brush: { tilt: 2.4, offset: 22 },
     apoc_queen: { tilt: 1.2, offset: 14 },
     bff_crush: { tilt: 0.8, offset: 8 },
-    crave_ribbon: { tilt: 1.0, offset: 12 }
+    crave_ribbon: { tilt: 1.0, offset: 12 },
+    /* 第十批：非预设（长标题折行）时的倾斜 / 错落回退值 */
+    ceo_farm_bride: { tilt: 1.4, offset: 14 }
   };
   Object.keys(ART).forEach(function (key) { Object.assign(STYLES[key], ART[key]); });
   /* ==================================================================
    * 模板检索元数据：以 STYLES[k].meta 为单一数据源
-   * 外部可通过 window.TitleWorkbench.searchStyles(keyword) / styleMeta 调用
+   * 外部可通过 window.TitleWorkbench.styleMeta 取得结构化元数据
    * ================================================================== */
   var STYLE_META = {};
   Object.keys(STYLES).forEach(function (k) {
@@ -6124,38 +6220,43 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
              desc: m.desc || '经典预设模板，风格要点见下拉名称中的括号说明。',
              params: m.params || '沿用 STYLES.' + k + ' 的 w / h / lines / deco 配置。' };
   }
-  function searchStyles(kw) {
-    var q = String(kw === undefined ? '' : kw).trim().toLowerCase(), out = [];
-    Object.keys(STYLES).forEach(function (k) {
-      if (k === '__fromSrc') return;
-      var m = styleMetaOf(k);
-      var hay = [k, m.name, m.cat, m.group, m.tags.join(' '), (m.alias || []).join(' '), m.desc, m.params].join(' ').toLowerCase();
-      if (!q || hay.indexOf(q) >= 0) out.push(m);
-    });
-    return out;
-  }
-  /* 下拉过滤：按 键名 / 名称 / 分类 / 标签 / 说明 / 参数 匹配；空串恢复全部 */
-  function styleFilter(q) {
+  /* 下拉与 STYLES 保持同源：新增模板只需写进 STYLES，启动时自动补进对应题材分组；
+     悬空选项（STYLES 中已删除的键）一并清理，避免 design() 静默回退到 silver_red */
+  function syncStyleOptions() {
     var sel = $('designStyle'); if (!sel) return;
-    var kw = String(q || '').trim().toLowerCase(), hit = 0;
-    [].forEach.call(sel.querySelectorAll('optgroup'), function (g) {
-      var n = 0;
-      [].forEach.call(g.querySelectorAll('option'), function (op) {
-        var m = styleMetaOf(op.value);
-        var hay = [op.value, op.textContent, g.label, m.cat, m.group,
-                   m.tags.join(' '), (m.alias || []).join(' '), m.desc, m.params].join(' ').toLowerCase();
-        var ok = !kw || hay.indexOf(kw) >= 0;
-        op.hidden = !ok; op.style.display = ok ? '' : 'none';
-        if (ok) n++;
-      });
-      g.hidden = (n === 0); hit += n;
-    });
-    if ($('styleHit')) $('styleHit').textContent = hit + ' / ' + sel.options.length + ' 款';
-    var curOp = sel.querySelector('option[value="' + sel.value + '"]');
-    if (kw && curOp && curOp.hidden) {
-      var first = sel.querySelector('option:not([hidden])');
-      if (first) { sel.value = first.value; styleMetaShow(first.value); }
+    var groups = [].slice.call(sel.querySelectorAll('optgroup'));
+    if (!groups.length) return;
+    var fallback = groups[groups.length - 1];
+    var rules = [
+      [/末世|科幻|赛博|西幻/, '🚀 科幻'], [/霸总|都市|商战/, '🏙 都市'],
+      [/甜宠|现言|婚礼|闺蜜/, '🍬 现言'], [/宫廷|古言|玄幻/, '👑 古言'],
+      [/悬疑|灵异|犯罪/, '🕯 悬疑'], [/喜剧|男频|游戏|日式/, '🎮 喜剧'],
+      [/短剧|封面|参考图/, '🎬 短剧']
+    ];
+    function groupFor(k) {
+      var m = STYLES[k].meta || {};
+      var hay = [m.cat || '', m.tags ? m.tags.join(' ') : '', STYLES[k].name || '', k].join(' ');
+      for (var i = 0; i < rules.length; i++) {
+        if (!rules[i][0].test(hay)) continue;
+        for (var j = 0; j < groups.length; j++) {
+          if (groups[j].label.indexOf(rules[i][1]) >= 0) return groups[j];
+        }
+      }
+      return fallback;
     }
+    var have = {};
+    [].forEach.call(sel.options, function (o) { have[o.value] = true; });
+    Object.keys(STYLES).forEach(function (k) {
+      if (k === '__fromSrc' || have[k]) return;
+      var op = document.createElement('option');
+      op.value = k;
+      op.textContent = STYLES[k].name || k;
+      groupFor(k).appendChild(op);
+      have[k] = true;
+    });
+    [].slice.call(sel.options).forEach(function (o) {
+      if (!STYLES[o.value]) o.parentNode.removeChild(o);
+    });
   }
   function styleMetaShow(k) {
     var m = styleMetaOf(k), head = $('styleMetaHead'), body = $('styleMeta');
@@ -6244,6 +6345,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
 
   async function design(text, styleKey, opt) {
     var silent = !!(opt && opt.silent);
+    if (!STYLES[styleKey]) console.warn('[花字] 未找到模板 ' + styleKey + '，已回退到 silver_red；请检查 STYLES 与下拉选项是否同源。');
     var st = STYLES[styleKey] || STYLES.silver_red;
     var parts = String(text || '')
       .replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n')   // 兼容字面量 \n
@@ -7036,7 +7138,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
 
   // 供自动化/外部脚本调用（不改变正常使用）
   window.TitleWorkbench = { load: loadImage, run: run, options: options, state: state, design: design,
-    styles: STYLES, styleMeta: STYLE_META, searchStyles: searchStyles };
+    styles: STYLES, styleMeta: STYLE_META };
   loadSettings(); bind(); bindNaming(); initWm(); syncLabels();
   var now = new Date();
   $('badgeTime').textContent = '工作流 · ' + (now.getMonth() + 1) + '/' + now.getDate();
