@@ -342,9 +342,9 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           <option>衍生（长）</option>
           <option>清水（短）</option>
           <option>混剪（中）</option>
-          <option>扒改（短）</option>
-          <option>扒改（中）</option>
-          <option>扒改（长）</option>
+          <option>ZH（短）</option>
+          <option>ZH（中）</option>
+          <option>ZH（长）</option>
         </select></label>
         <label>ID<input type="text" id="npId" placeholder="5546"></label>
         <label>序号<input type="text" id="npSeq" value="1"></label>
@@ -3592,6 +3592,8 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
   function npLoad() {
     try {
       var s = JSON.parse(localStorage.getItem(NP_KEY) || '{}');
+      /* 固定段「扒改」已更名为 ZH：迁移旧存档，避免 npSetVal 补出「扒改…（旧值）」选项 */
+      if (s && typeof s.ver === 'string') s.ver = s.ver.replace(/^扒改/, 'ZH');
       [['name', 'npName'], ['type', 'npType'], ['id', 'npId'], ['ver', 'npVer'], ['seq', 'npSeq'], ['date', 'npDateIn']]
         .forEach(function (p) { npSetVal(p[1], s[p[0]]); });
     } catch (e) {}
