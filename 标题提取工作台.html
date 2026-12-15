@@ -697,7 +697,7 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <b>第九批参考图复刻</b>：新增 4 款（【日式·喜剧】樱粉手刷 /【末世·暗黑】血爪女王 /【现言·甜宠】闺蜜心动 /【霸总·禁欲】红绸唯一），按语义分别归入喜剧男频、科幻末世、现言甜宠、都市霸总四组；名称前缀的【】即分类标签，每款均配独立的渐变、描边、发光、装饰与字号层级。<br>
         <b>第十批参考图复刻</b>：新增 1 款（【现言·甜宠】CEO 农场新娘），归入现言甜宠组；复刻金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔的四层错落构图，含金黄四角星、黄色弧线、农场小鹅与纸飞机装饰，配色、字号层级与装饰均为独立配置，不影响原有 45 款。<br>
         <b>模板说明</b>：点开 ③ 花字设计下方的「模板说明」可查看当前模板的分类、标签、设计说明与绘制参数；每款模板的题材标签已直接写在下拉选项名称中，新增模板会自动归入对应分组。<br>
-        <b>错落排版</b>：默认关闭。第二版提供波浪曲线 / 阶梯错落 / 主次拱形 / 磁吸散点四种模式，逐词按词序规律变形；「随机错落」为第一版整行扰动，供对比。强度越高错落越明显，水印卡内的定宽花字不受影响。<br>
+        <b>错落排版</b>：默认关闭。第二版提供波浪曲线 / 阶梯错落 / 主次拱形 / 磁吸散点四种模式，逐词按词序规律变形；「随机错落」为第一版整行扰动，供对比。强度越高错落越明显。此处设置会同步到 ④ 片头水印卡的花字（等比与自动折行两条路径均继承同一错落模式与强度）。<br>
         <b>隐私</b>：所有计算都在浏览器本地完成，图片不会离开这台电脑。
         </div>
       </details>
@@ -6723,7 +6723,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
           ? rows[k0].role.dx
           : (st.offset || 0) * (k0 % 2 ? 1 : -1) * (0.6 + 0.4 * t0) * (usePreset ? 1 : 0.4);
       }
-      var STAG = (!boxMode && opt && opt.stagger > 0) ? Math.min(1, Number(opt.stagger)) : 0;
+      var STAG = (opt && opt.stagger > 0) ? Math.min(1, Number(opt.stagger)) : 0;
       var STAG_MODE = STAG ? (opt.staggerMode || 'random') : '';
       var STAG_SEED = 2166136261, _ss = styleKey + '|' + String(text);
       for (var _sq = 0; _sq < _ss.length; _sq++) { STAG_SEED ^= _ss.charCodeAt(_sq); STAG_SEED = Math.imul(STAG_SEED, 16777619) >>> 0; }
@@ -7011,11 +7011,20 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     return Math.max(600, Math.round(bw / wmRenderScale()));
   }
   /* 花字缓存键：重排模式 = box + 框宽（宽度变了必须重新折行）；等比模式 = ③ 成品 */
+  /* 读取③花字设计的错落设置，供④水印卡重排/等比两条路径共同继承 */
+  function wmStaggerOpt() {
+    var sm = $('staggerMode'), sa = $('staggerAmp');
+    return (sm && sm.value) ? { stagger: Number((sa ? sa.value : 60)) / 100, staggerMode: sm.value } : {};
+  }
+  function wmStaggerSig() {
+    var so = wmStaggerOpt();
+    return so.staggerMode ? ('|g' + so.staggerMode + Math.round(so.stagger * 100)) : '';
+  }
   function wmArtKey(txt, styleKey) {
     var L = wmLines();
     return (wmAutoWrapOn() || L > 0)
-      ? 'box|' + txt + '|' + styleKey + '|' + wmDims().join('x') + '|b' + wmBoxDesignW() + (L > 0 ? '|n' + L : '')
-      : 'src|' + txt + '|' + styleKey;
+      ? 'box|' + txt + '|' + styleKey + '|' + wmDims().join('x') + '|b' + wmBoxDesignW() + (L > 0 ? '|n' + L : '') + wmStaggerSig()
+      : 'src|' + txt + '|' + styleKey + wmStaggerSig();
   }
 
   async function buildWm() {
@@ -7095,12 +7104,14 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         if (boxOn) {
           /* 定宽画布不裁边：文字在框内居中，左右边距固定；高度随行数自然增减。
              指定行数时由 design 二分折行宽度，字号保持不变 */
-          var bArt = await design(txt, styleKey, { silent: true, boxW: wmBoxDesignW(), wantLines: wmLines() || undefined });
+          var _so = wmStaggerOpt();
+          var bArt = await design(txt, styleKey, { silent: true, boxW: wmBoxDesignW(), wantLines: wmLines() || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode });
           if (bArt && bArt.canvas) a = bArt.canvas;
         } else {
           var tAsp = wmTargetAspect(), wrapMax = 0;
           for (var ai = 0; ai < 3; ai++) {
-            var art = await design(txt, styleKey, { silent: true, maxW: 3400, wrapMax: wrapMax || undefined });
+            var _so = wmStaggerOpt();
+            var art = await design(txt, styleKey, { silent: true, maxW: 3400, wrapMax: wrapMax || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode });
             if (!art || !art.canvas) break;
             var cand = trimCanvas(art.canvas);
             var asp = cand.width / Math.max(1, cand.height);
@@ -7159,7 +7170,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       for (var i = 0; i < $('wmStyle').options.length; i++) if ($('wmStyle').options[i].value === sk) { has = true; break; }
       if (has) $('wmStyle').value = sk;
     }
-    WM.artKey = 'src|' + txt.trim() + '|' + $('wmStyle').value;
+    WM.artKey = 'src|' + txt.trim() + '|' + $('wmStyle').value + wmStaggerSig();
     /* 重排模式下卡片按自己的框宽生成（不用 ③ 的预设画布），保证宽度→行数行为一致 */
     if (WM.art && wmAutoWrapOn()) { WM.art = null; WM.artKey = ''; }
     if ($('wmSrcBadge')) { $('wmSrcBadge').textContent = '已同步 ③'; $('wmSrcBadge').style.display = 'inline-block'; }
