@@ -70,6 +70,8 @@
   #cardDesign .stagger-bar input[type=range]{width:88px;padding:0;accent-color:var(--accent,#0f9d58)}
   #cardDesign .stagger-bar input[type=checkbox]{margin:0 2px 0 0;vertical-align:-1px}
   #cardDesign .stagger-bar #staggerVal{min-width:30px;font-variant-numeric:tabular-nums}
+  #cardDesign .design-lines{display:flex;align-items:center;gap:6px;margin:5px 2px 0;font-size:11.5px;color:var(--muted,#667)}
+  #cardDesign .design-lines .wm-nb{padding:0 8px;line-height:1.6}
   #cardDesign .stagger-bar select{font-size:11.5px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:inherit;max-width:132px}
   #cardDesign #designText{flex:1 1 auto;min-height:44px;height:auto}
   /* ③ 花字设计：标题行/预设行间距收紧，按钮压扁 */
@@ -340,6 +342,7 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           <option>末世</option>
           <option>女频都市</option>
           <option>男频都市</option>
+          <option>吸血鬼</option>
         </select></label>
         <label>固定段<select id="npVer">
           <option selected>原切（中）</option>
@@ -348,9 +351,9 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           <option>衍生（长）</option>
           <option>清水（短）</option>
           <option>混剪（中）</option>
-          <option>ZH（短）</option>
-          <option>ZH（中）</option>
-          <option>ZH（长）</option>
+          <option>CH（短）</option>
+          <option>CH（中）</option>
+          <option>CH（长）</option>
         </select></label>
         <label>ID<input type="text" id="npId" placeholder="5546"></label>
         <label>序号<input type="text" id="npSeq" value="1"></label>
@@ -411,6 +414,14 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           </select>
           <input type="range" id="staggerAmp" min="10" max="100" step="5" value="60" aria-label="错落强度" disabled>
           <span id="staggerVal">60%</span>
+        </div>
+        <div class="design-lines" title="指定生成花字的行数（自动=按标题内容折行；指定后按目标行数均匀排布，字号稳定）">
+          <span>花字行数</span>
+          <button type="button" class="wm-nb" id="designLinesDec" title="减少一行">−</button>
+          <span class="v" id="designLinesV" style="min-width:42px;text-align:center;font-variant-numeric:tabular-nums">自动</span>
+          <button type="button" class="wm-nb" id="designLinesInc" title="增加一行（最多 6 行）">＋</button>
+          <input type="hidden" id="designLines" value="0">
+          <span style="font-size:10.5px;color:#94a3b8">自动 / 1–6 行</span>
         </div>
         <details id="styleMetaBox" class="tips-box" style="margin:0">
           <summary id="styleMetaHead">模板说明</summary>
@@ -493,6 +504,7 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
   <section class="card" id="cardWm">
     <h2><span class="n">4</span> 片头水印卡 <span class="hint" style="font-weight:400">透明底 · 可拖动</span>
       <button type="button" id="wmLogoQuick" title="在默认 logo 与 Logo 二（Kikistory）之间切换" style="margin-left:8px;padding:1px 9px;font-size:10.5px;font-weight:700;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;line-height:1.7">⇄ Logo 二</button>
+      <button type="button" id="wmLogoHide" title="隐藏 / 显示水印卡中的 Logo（含下方文字）" aria-pressed="false" style="padding:1px 9px;font-size:10.5px;font-weight:700;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#475569;cursor:pointer;line-height:1.7">🙈 隐藏 Logo</button>
       <span id="wmSrcBadge" style="display:none;margin-left:auto;background:#eef2ff;color:#4f46e5;border-radius:999px;padding:1px 8px;font-weight:700;font-size:10.5px">已同步 ③</span>
     </h2>
     <div class="wm-body">
@@ -698,6 +710,8 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <b>第十批参考图复刻</b>：新增 1 款（【现言·甜宠】CEO 农场新娘），归入现言甜宠组；复刻金黄冠冕 + 粉缎横幅 + 珊瑚粉大连笔的四层错落构图，含金黄四角星、黄色弧线、农场小鹅与纸飞机装饰，配色、字号层级与装饰均为独立配置，不影响原有 45 款。<br>
         <b>模板说明</b>：点开 ③ 花字设计下方的「模板说明」可查看当前模板的分类、标签、设计说明与绘制参数；每款模板的题材标签已直接写在下拉选项名称中，新增模板会自动归入对应分组。<br>
         <b>错落排版</b>：默认关闭。第二版提供波浪曲线 / 阶梯错落 / 主次拱形 / 磁吸散点四种模式，逐词按词序规律变形；「随机错落」为第一版整行扰动，供对比。强度越高错落越明显。此处设置会同步到 ④ 片头水印卡的花字（等比与自动折行两条路径均继承同一错落模式与强度）。<br>
+        <b>花字行数</b>：③ 花字设计区的「花字行数」默认「自动」（按标题内容折行）；点 − /＋ 可指定 1–6 行，生成到右侧画布的花字会按目标行数均匀排布、字号稳定，设置会被记住。此行数只作用于 ③ 生成，④ 水印卡仍用其自身「行数」控件重排。<br>
+        <b>隐藏 Logo</b>：④ 片头水印卡标题栏的「🙈 隐藏 Logo」按钮可一键隐藏 / 显示卡内的 Logo 图形与下方文字；隐藏后 Logo 不再出现在预览与导出 PNG 中，也不响应拖动手柄，状态会被记住。「⇄ Logo 二」仍可在两套内置 Logo 间切换。<br>
         <b>隐私</b>：所有计算都在浏览器本地完成，图片不会离开这台电脑。
         </div>
       </details>
@@ -3628,8 +3642,8 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
   function npLoad() {
     try {
       var s = JSON.parse(localStorage.getItem(NP_KEY) || '{}');
-      /* 固定段「扒改」已更名为 ZH：迁移旧存档，避免 npSetVal 补出「扒改…（旧值）」选项 */
-      if (s && typeof s.ver === 'string') s.ver = s.ver.replace(/^扒改/, 'ZH');
+      /* 固定段已更名为 CH（原「扒改」→「ZH」→「CH」）：迁移旧存档，避免 npSetVal 补出「…（旧值）」选项 */
+      if (s && typeof s.ver === 'string') s.ver = s.ver.replace(/^(?:扒改|ZH)/, 'CH');
       [['name', 'npName'], ['type', 'npType'], ['id', 'npId'], ['ver', 'npVer'], ['seq', 'npSeq'], ['date', 'npDateIn']]
         .forEach(function (p) { npSetVal(p[1], s[p[0]]); });
     } catch (e) {}
@@ -4021,9 +4035,36 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     });
     $('staggerMode').addEventListener('change', function () { $('staggerAmp').disabled = !this.value; });
     $('staggerAmp').addEventListener('input', function () { $('staggerVal').textContent = this.value + '%'; });
+    /* 花字设计区行数：0=自动；1-6=指定。helper 与水印卡行数控件解耦 */
+    function designLines() { var el = $('designLines'); return el ? Math.max(0, Math.min(6, parseInt(el.value, 10) || 0)) : 0; }
+    function designLinesSync() {
+      var v = designLines();
+      if ($('designLinesV')) $('designLinesV').textContent = v > 0 ? (v + ' 行') : '自动';
+      if ($('designLinesDec')) $('designLinesDec').disabled = v <= 0;
+      if ($('designLinesInc')) $('designLinesInc').disabled = v >= 6;
+    }
+    function designLinesSet(v) {
+      var el = $('designLines'); if (!el) return;
+      el.value = String(Math.max(0, Math.min(6, v)));
+      designLinesSync();
+      try { localStorage.setItem('title-matte-designlines', el.value); } catch (e) {}
+    }
+    function designLinesDelta(d) { designLinesSet(designLines() + d); }
+    window.__designLinesSet = designLinesSet;
+    if ($('designLinesDec')) $('designLinesDec').addEventListener('click', function () { designLinesDelta(-1); });
+    if ($('designLinesInc')) $('designLinesInc').addEventListener('click', function () { designLinesDelta(1); });
+    /* 载入已保存的设计区行数 */
+    try {
+      var _dl = parseInt(localStorage.getItem('title-matte-designlines'), 10);
+      if (!isNaN(_dl) && $('designLines')) $('designLines').value = String(Math.max(0, Math.min(6, _dl)));
+    } catch (e) {}
+    designLinesSync();
     function staggerOpt() {
-      var m = $('staggerMode').value;
-      return m ? { stagger: Number($('staggerAmp').value) / 100, staggerMode: m } : undefined;
+      var m = $('staggerMode').value, o = {}, has = false;
+      if (m) { o.stagger = Number($('staggerAmp').value) / 100; o.staggerMode = m; has = true; }
+      var dl = designLines();
+      if (dl > 0) { o.wantLines = dl; has = true; }
+      return has ? o : undefined;
     }
     $('btnDesignSrc').addEventListener('click', function () {
       var p = designFromSource();
@@ -6694,6 +6735,17 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
           boxWOut = Math.max(Math.round(opt.boxW), wUsed + PAD * 2);
           drawMaxW = wUsed + 60;   /* 绘制阶段也按该宽度，避免被初始框宽压缩字号 */
         }
+      } else if (!boxMode && opt && opt.wantLines > 0) {
+        /* 花字设计区指定行数：字号锁定，二分折行宽度使行数达标；
+           行数比自然折行少时需更宽的行宽，绘制阶段用 drawMaxW 避免被画布宽压缩字号 */
+        var wl2 = opt.wantLines, wLo2 = 260, wHi2 = Math.max(MAXW, 12000), wBest2 = null, wUsed2 = MAXW;
+        for (var wi2 = 0; wi2 < 24; wi2++) {
+          var wMid2 = Math.round((wLo2 + wHi2) / 2);
+          var wRows2 = buildRows(1, wMid2);
+          if (wRows2.length > wl2) wLo2 = wMid2; else { wBest2 = wRows2; wUsed2 = wMid2; wHi2 = wMid2; }
+        }
+        rows = wBest2 || buildRows(1, MAXW);
+        if (wBest2) drawMaxW = wUsed2 + 60;
       } else if (boxMode) rows = buildRows(1);   // 锁定字号，避免拉宽/收窄时字形忽大忽小
       else [1, 0.9, 0.8, 0.72, 0.64].forEach(function (sc) {
         var rs = buildRows(sc), bad = 0;
@@ -6707,12 +6759,12 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       });
       // ② 行数多时整体收字号（文本框模式不收，保证字号稳定）
       var N0 = rows.length;
-      if (!boxMode && N0 > 3) {
+      if (!boxMode && !(opt && opt.wantLines > 0) && N0 > 3) {
         var fit = Math.max(0.5, 3.2 / N0);
         for (var qi0 = 0; qi0 < N0; qi0++) rows[qi0].size = Math.round(rows[qi0].size * fit);
       }
       // ③ 先定倾斜/错落，再按“含旋转外扩”的墨迹高度排布（彻底不重叠）
-      var usePreset = !boxMode && (N0 === parts.length && N0 === M);
+      var usePreset = !boxMode && !(opt && opt.wantLines > 0) && (N0 === parts.length && N0 === M);
       for (var k0 = 0; k0 < N0; k0++) {
         var t0 = ((k0 * 37 + 13) % 100) / 100;
         rows[k0].tilt = (usePreset && rows[k0].role.tilt !== undefined)
@@ -6955,6 +7007,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         tX: $('wmTitleX').value, tY: $('wmTitleY').value, tW: $('wmTitleW').value,
         tS: $('wmTitleScale') ? $('wmTitleScale').value : '100',
         lines: $('wmLines') ? $('wmLines').value : '0',
+        logoHide: $('wmLogoHide') && $('wmLogoHide').getAttribute('aria-pressed') === 'true' ? '1' : '0',
         wrap: $('wmAutoWrap') && $('wmAutoWrap').checked ? '1' : '0'
       };
       localStorage.setItem(WM_KEY, JSON.stringify(o));
@@ -6970,6 +7023,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
        ['tS', 'wmTitleScale'], ['lines', 'wmLines']]
         .forEach(function (pr) { if (o[pr[0]] !== undefined && $(pr[1])) $(pr[1]).value = o[pr[0]]; });
       if (o.wrap !== undefined && $('wmAutoWrap')) $('wmAutoWrap').checked = o.wrap === '1';
+      if (o.logoHide !== undefined && $('wmLogoHide')) setWmLogoHidden(o.logoHide === '1');
     } catch (e) {}
     if ($('wmMark')) { if (!$('wmMark').value) $('wmMark').value = 'CT-FY'; wmSyncMark(true); }
     if ($('wmToday')) $('wmToday').textContent = wmTodayStr();
@@ -7054,7 +7108,11 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ctx.restore();
     }
 
-    /* ② 左：logo（上传图 or 占位圆标）+ 下方文字 */
+    /* ② 左：logo（上传图 or 占位圆标）+ 下方文字；隐藏时整段跳过 */
+    var logoHidden = !!($('wmLogoHide') && $('wmLogoHide').getAttribute('aria-pressed') === 'true');
+    WM.box = WM.box || {};
+    WM.box.logo = null;
+    if (!logoHidden) {
     var lx = W * parseFloat($('wmLogoX').value) / 100;
     var ly = H * parseFloat($('wmLogoY').value) / 100;
     var lw = W * parseFloat($('wmLogoW').value) / 100;
@@ -7076,7 +7134,6 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ctx.fillText('JR', cx, cy + r * 0.03);
       lyBottom = ly + lw;
     }
-    WM.box = WM.box || {};
     WM.box.logo = { x: lx, y: ly, w: lw, h: Math.max(lw * 0.6, lyBottom - ly) };
     var ltxt = ($('wmLogoText').value || '').trim();
     if (WM.logoMode !== 'custom' && /^(www\.)?joyshortreels\.com$/i.test(ltxt)) ltxt = '';   // 内置 logo 自带该行，不重复画
@@ -7091,6 +7148,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       for (var li = 0; li < lrows.length; li++) ctx.fillText(lrows[li], lx + lw / 2, ltop + li * lgap);
       ctx.restore();
       WM.box.logo.h = Math.max(WM.box.logo.h, ltop + lrows.length * lgap - ly);
+    }
     }
 
     /* ③ 右：剧名。重排模式 = 定宽文本框（宽度变→行数变、字号不变）；等比模式 = 整块花字等比缩放 */
@@ -7216,7 +7274,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ctx.moveTo(mx + R * 0.45, my); ctx.lineTo(mx + R * 0.2, my + R * 0.22);
       ctx.stroke();
     }
-    if (WM.box.logo) handles(WM.box.logo, 'rgba(245,158,11,.92)');
+    if (WM.box.logo) handles(WM.box.logo, 'rgba(245,158,11,.92)');   /* 隐藏时 WM.box.logo=null，手柄不显示 */
     if (WM.box.title) handles(WM.box.title, 'rgba(79,70,229,.8)');
     ctx.restore();
   }
@@ -7239,7 +7297,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         if (p.x > t.x + t.w - K && p.x < t.x + t.w + K && Math.abs(p.y - (t.y + t.h / 2)) < K * 1.6) return { kind: 'resizeX', box: t };
         if (p.x >= t.x - K && p.x <= t.x + t.w + K && p.y >= t.y - K && p.y <= t.y + t.h + K) return { kind: 'title', box: t };
       }
-      if (b.logo) {
+      if (b.logo) {   /* 隐藏 Logo 时 b.logo 为 null，拖拽/缩放不响应 */
         var g = b.logo;
         if (p.x > g.x + g.w - K && p.x < g.x + g.w + K && p.y > g.y + g.h - K && p.y < g.y + g.h + K) return { kind: 'logoResize', box: g };
         if (p.x > g.x + g.w - K && p.x < g.x + g.w + K && Math.abs(p.y - (g.y + g.h / 2)) < K * 1.6) return { kind: 'logoResizeW', box: g };
@@ -7419,6 +7477,20 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       im.onerror = function () { toast('logo 加载失败'); };
       im.src = src;
     }
+    function setWmLogoHidden(hidden) {
+      var b = $('wmLogoHide'); if (!b) return;
+      b.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      b.textContent = hidden ? '🙈 已隐藏' : '🙈 隐藏 Logo';
+      b.style.color = hidden ? '#b45309' : '#475569';
+      b.style.background = hidden ? '#fffbeb' : '#fff';
+      b.style.borderColor = hidden ? '#fcd34d' : '#cbd5e1';
+    }
+    window.__setWmLogoHidden = setWmLogoHidden;
+    if ($('wmLogoHide')) $('wmLogoHide').addEventListener('click', function () {
+      var hidden = this.getAttribute('aria-pressed') !== 'true';
+      setWmLogoHidden(hidden);
+      buildWm().then(function () { wmSave(); toast(hidden ? '水印卡已隐藏 Logo' : '水印卡已显示 Logo'); }).catch(function () {});
+    });
     $('btnWmLogoReset').addEventListener('click', function () {
       $('wmLogoFile').value = '';
       wmLoadLogo('default', '已恢复默认 logo');
