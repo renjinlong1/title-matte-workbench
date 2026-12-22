@@ -306,6 +306,14 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
     #cardName{order:1}#cardUpload{order:2}#cardCanvas{order:3}#cardDesign{order:4}#cardWm{order:5}
     .wm-body{grid-template-columns:88px minmax(0,1fr)}
   }
+  .finish-bar{display:grid;grid-template-columns:auto minmax(150px,1fr);gap:8px;align-items:center;margin:8px 0 2px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:12px;background:linear-gradient(135deg,rgba(245,247,255,.96),rgba(255,250,242,.92))}
+  .finish-bar span{font-size:12px;font-weight:800;color:#334155;white-space:nowrap}
+  .finish-bar select{width:100%;min-height:32px;border:1px solid #cbd5e1;border-radius:9px;padding:4px 8px;background:#fff;color:#0f172a;font-size:12px}
+  .finish-bar small{grid-column:1 / -1;color:#64748b;font-size:10.5px;line-height:1.45}
+  .wm-deco-toggle{display:flex;align-items:flex-start;gap:7px;margin:7px 0 2px;padding:7px 9px;border:1px solid rgba(148,163,184,.28);border-radius:10px;background:rgba(248,250,252,.78);font-size:11.5px;color:#334155;cursor:pointer;user-select:none}
+  .wm-deco-toggle input{margin:2px 0 0;accent-color:#7c3aed}
+  .wm-deco-toggle b{display:block;color:#1e293b;font-size:11.5px}
+  .wm-deco-toggle span{display:block;color:#64748b;font-size:10.5px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -427,8 +435,24 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           <summary id="styleMetaHead">模板说明</summary>
           <div id="styleMeta" class="tips" style="white-space:pre-line;margin:0;padding:0 0 8px"></div>
         </details>
+        <div class="finish-bar">
+          <span>质感模式</span>
+          <select id="designFinish" title="选择花字配色与光影质感">
+            <option value="refined" selected>焕新高级（推荐：克制配色 / 紧凑光影 / 智能装饰）</option>
+            <option value="classic">经典复刻（保留原模板配色与固定坐标）</option>
+          </select>
+          <small>焕新模式会升级渐变、描边和投影；片头卡文本框重排时，装饰会按实际文字边界自动避让排布。</small>
+        </div>
         <div class="dz-row">
       <select id="designStyle">
+        <optgroup label="✨ 2026 焕新系列">
+          <option value="luxe_gilt" selected>黑曜鎏金（都市 / 霸总 / 复仇 / 商战）</option>
+          <option value="soft_rose">奶油玫瑰（现言 / 甜宠 / 婚礼）</option>
+          <option value="jade_cloud">青玉云纹（古言 / 宫廷 / 玄幻）</option>
+          <option value="cold_platinum">冷铂悬疑（悬疑 / 犯罪 / 科幻）</option>
+          <option value="flare_revenge">烈焰逆袭（男频 / 重生 / 复仇）</option>
+          <option value="cream_pop">奶油贴纸（喜剧 / 轻甜 / 家庭）</option>
+        </optgroup>
         <optgroup label="🎬 短剧封面（参考图同款）">
           <option value="hockey_prince">冰球王子（冷白笔刷 + 冰蓝 + 荧光粉 + 冰冠）</option>
           <option value="duo_chrome">双色铬光（银蓝 × 玫红 + 流光）</option>
@@ -449,7 +473,7 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
           <option value="bff_fiance_sunny" data-cat="现言 / 甜宠 / 闺蜜 · 未婚妻" data-tags="粗圆体,圆润手写,白描边硬影,草绿手写,爱心">【现言·甜宠】挚友成妻·暖阳（红粉渐变圆体 + 草绿手写 + 白描边硬影）</option>
           <option value="bff_fiance_cream" data-cat="现言 / 甜宠 / 闺蜜 · 未婚妻" data-tags="粗圆体,圆润手写,白描边软影,薄荷手写,爱心">【现言·甜宠】挚友成妻·奶油（粉红渐变圆体 + 薄荷手写 + 白描边软影）</option>
           <option value="husky_plush">冰雪金卷（冰霜衬线 + 金花体 + 毛绒白字）</option>
-          <option value="twin_rose" selected>双生玫瑰（奶油金粉渐变 + 金描边 + 暖光晕）</option>
+          <option value="twin_rose">双生玫瑰（奶油金粉渐变 + 金描边 + 暖光晕）</option>
           <option value="swim_rival">泳池撞色（珊瑚红 × 水蓝笔刷 + 水花）</option>
           <option value="puck_purple">冰球紫罗兰（洋红手写 + 冰银立体 + 紫罗兰）</option>
           <option value="candy_sticker">糖果贴纸字（粉蓝黄 + 白描边 + 飘带）</option>
@@ -522,6 +546,10 @@ canvas#result{max-width:100%;max-height:100%;object-fit:contain;image-rendering:
         <label class="wm-field" style="flex-direction:row;align-items:center;gap:7px;flex:none">
           <input type="checkbox" id="wmAutoWrap" checked style="accent-color:var(--accent);width:13px;height:13px">
           <span style="font-size:11px;color:#64748b;user-select:none" title="勾选=文本框重排：横向拉宽/收窄时剧名自动换行数、字号不变；取消=等比缩放整块花字（保留全部装饰）">文本框重排（宽度变化自动换行 · 字号不变）</span>
+        </label>
+        <label class="wm-deco-toggle" title="文本框重排时，将装饰按实际文字边界重新锚定，避免固定坐标装饰压字或溢出">
+          <input type="checkbox" id="wmKeepDeco" checked>
+          <span><b>重排时保留智能装饰（推荐）</b><span>自动补回边角星饰、氛围光、细线/小皇冠等，并避开文字区域。</span></span>
         </label>
         <div class="wm-pair wm-pair-col">
           <label class="wm-field">画布尺寸
@@ -4074,6 +4102,19 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       var p = design($('designText').value, $('designStyle').value, staggerOpt());
       if (p && p.then) p.then(syncWmFromDesign, function () {});
     });
+    /* 质感模式切换：持久化；③已有标题时重新生成（成功回调会自动同步④片头卡），否则只重绘片头卡 */
+    var finishEl = $('designFinish');
+    if (finishEl) finishEl.addEventListener('change', function () {
+      try { localStorage.setItem(DESIGN_FINISH_KEY, this.value); } catch (e) {}
+      WM.art = null; WM.artKey = '';
+      wmSave();
+      var dt = (($('designText') && $('designText').value) || '').trim();
+      if (dt) {
+        $('btnDesign').click();
+      } else if ($('wmCanvas') && ($('wmTitle').value || '').trim()) {
+        buildWm().catch(function () {});
+      }
+    });
     $('btnDesignSample').addEventListener('click', function () {
       var k = $('designStyle').value;
       var samples = {
@@ -4691,13 +4732,22 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ctx.strokeText(text, x, 0);
       ctx.restore();
     }
-    // 投影
+    // 投影（焕新模式收紧模糊与位移，避免手机缩略图上显脏）
     if (o.shadowCol !== null) {
+      var refinedShadow = o.finish === 'refined';
+      var shadowBlur = o.shadowBlur === undefined ? 14 : o.shadowBlur;
+      var shadowX = o.shadowX === undefined ? 5 : o.shadowX;
+      var shadowY = o.shadowY === undefined ? 9 : o.shadowY;
+      if (refinedShadow) {
+        shadowBlur = Math.min(shadowBlur, Math.max(5, size * 0.10));
+        shadowX = Math.sign(shadowX) * Math.min(Math.abs(shadowX), size * 0.035);
+        shadowY = Math.sign(shadowY) * Math.min(Math.abs(shadowY), size * 0.060);
+      }
       ctx.save();
       ctx.shadowColor = o.shadowCol || SHADOW[color] || 'rgba(0,0,0,.45)';
-      ctx.shadowBlur = o.shadowBlur === undefined ? 14 : o.shadowBlur;
-      ctx.shadowOffsetX = o.shadowX === undefined ? 5 : o.shadowX;
-      ctx.shadowOffsetY = o.shadowY === undefined ? 9 : o.shadowY;
+      ctx.shadowBlur = shadowBlur;
+      ctx.shadowOffsetX = shadowX;
+      ctx.shadowOffsetY = shadowY;
       ctx.lineJoin = 'round'; ctx.miterLimit = 2;
       if (w1 > 0) {
         ctx.lineWidth = w1; ctx.strokeStyle = o.strokeC1 || STROKE[color] || 'rgba(20,20,30,.9)';
@@ -4727,7 +4777,12 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       ctx.restore();
     }
     var mm = inkMetrics(ctx, text, size, font);
-    ctx.fillStyle = dgradient(ctx, 0, size, PAL[color] || PAL.silver, mm.asc, mm.desc);
+    /* refined：焕新配色覆盖旧模板色键；classic：旧模板用原 PAL 配色。
+       但 6 个焕新模板的 rf* 色键只存在于 REFINED_PALETTE，classic 下也必须回退到它，
+       否则会落到 PAL.silver，新模板在「经典复刻」质感下变成错误的银色字 */
+    var fillStops = (o.finish === 'refined' && REFINED_PALETTE[color]) ? REFINED_PALETTE[color]
+      : (PAL[color] || REFINED_PALETTE[color] || PAL.silver);
+    ctx.fillStyle = dgradient(ctx, 0, size, fillStops, mm.asc, mm.desc);
     ctx.fillText(text, x, 0);
 
   }
@@ -6667,6 +6722,272 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
   }
 
+  var DESIGN_FINISH_KEY = 'title-matte-design-finish-v1';
+
+  /* 焕新配色：只在「焕新高级」质感下覆盖旧 PAL，不修改原模板数据 */
+  var REFINED_PALETTE = {
+    rfGold: [[0, '#fff9df'], [0.18, '#f8dd91'], [0.43, '#d5a344'], [0.66, '#9b6722'], [0.84, '#6a4215'], [1, '#2f1c07']],
+    rfChampagne: [[0, '#fffdf4'], [0.24, '#f5e5c3'], [0.52, '#d2b174'], [0.78, '#8e6a35'], [1, '#4a3416']],
+    rfCream: [[0, '#fffef8'], [0.34, '#f8ecd7'], [0.68, '#d9bd8d'], [1, '#8a6737']],
+    rfRose: [[0, '#fff7f3'], [0.22, '#ffd0dc'], [0.48, '#ee749a'], [0.72, '#b52c57'], [1, '#541226']],
+    rfBlush: [[0, '#fffafa'], [0.35, '#ffd9e5'], [0.68, '#ef86ad'], [1, '#9b3157']],
+    rfJade: [[0, '#fbfff9'], [0.24, '#c7f2d9'], [0.50, '#43bd91'], [0.74, '#14705a'], [1, '#063027']],
+    rfJadePale: [[0, '#f8fff9'], [0.42, '#d7f3df'], [0.76, '#7fbd9c'], [1, '#2d654e']],
+    rfIce: [[0, '#ffffff'], [0.24, '#ddf6ff'], [0.50, '#83c8e5'], [0.75, '#2b5a82'], [1, '#071d33']],
+    rfPlatinum: [[0, '#ffffff'], [0.28, '#eef3f9'], [0.55, '#b8c5d5'], [0.80, '#63748b'], [1, '#202b3b']],
+    rfFlame: [[0, '#fff2b8'], [0.20, '#ffc05a'], [0.46, '#f45132'], [0.72, '#a31618'], [1, '#360608']],
+    rfCoral: [[0, '#fffaf2'], [0.34, '#ffab91'], [0.66, '#f06454'], [1, '#9c2831']],
+    rfButter: [[0, '#fffce8'], [0.45, '#ffe27a'], [0.78, '#f2b93f'], [1, '#9a6414']],
+    rfMint: [[0, '#f4fff9'], [0.42, '#9df0cf'], [0.76, '#35b98e'], [1, '#12614d']],
+    rfLilac: [[0, '#fbf8ff'], [0.38, '#ddc8ff'], [0.72, '#9a72df'], [1, '#44256f']],
+    rfInk: [[0, '#4b5563'], [0.35, '#1f2937'], [0.72, '#0b0f17'], [1, '#02040a']],
+    /* 副标专用：整体比主色下压一个明度层级，缩到片头卡小尺寸后仍保留足够字芯对比 */
+    rfGoldSub: [[0, '#f9e7b4'], [0.30, '#eccb82'], [0.60, '#c08a35'], [0.84, '#7d531a'], [1, '#3d2708']],
+    rfRoseSub: [[0, '#ffe3ec'], [0.34, '#ff9cbe'], [0.68, '#e05585'], [1, '#8a1f47']],
+    rfJadeSub: [[0, '#e2f9ec'], [0.34, '#8fdcb8'], [0.66, '#279773'], [1, '#08382c']],
+    rfIceSub: [[0, '#e3f6ff'], [0.36, '#7fc6e6'], [0.70, '#27618e'], [1, '#061a2e']],
+    rfCoralSub: [[0, '#ffd9cc'], [0.38, '#ff8d76'], [0.72, '#dd4337'], [1, '#7c1c25']],
+    twinRose: [[0, '#fff8ed'], [0.20, '#ffd8d2'], [0.48, '#ef7f9d'], [0.72, '#be315d'], [1, '#5c1029']],
+    bffRose: [[0, '#fff7fa'], [0.22, '#ffb4ca'], [0.48, '#ef3f78'], [0.74, '#a80f3e'], [1, '#56061e']],
+    bffGold: [[0, '#fffdf4'], [0.22, '#f7e6b3'], [0.48, '#d5a84f'], [0.74, '#95631f'], [1, '#4a2d0a']],
+    craveCream: [[0, '#fffdf4'], [0.25, '#f1ddb4'], [0.52, '#c79a58'], [0.78, '#76501f'], [1, '#35200a']],
+    craveRed: [[0, '#ffe8df'], [0.18, '#ff826e'], [0.44, '#df1c27'], [0.70, '#930713'], [1, '#330005']],
+    silverUrban: [[0, '#ffffff'], [0.30, '#e7edf5'], [0.62, '#aab8c9'], [1, '#4b5a70']],
+    chromeLiquid: [[0, '#ffffff'], [0.18, '#d9f5ff'], [0.42, '#8cc8e6'], [0.62, '#f8fdff'], [0.84, '#5b8db5'], [1, '#17263a']],
+    vaporPink: [[0, '#fff0fb'], [0.35, '#ff83d4'], [0.72, '#b53dff'], [1, '#44115f']],
+    vaporCyan: [[0, '#f0ffff'], [0.38, '#72f6ff'], [0.74, '#2b8cff'], [1, '#12245e']],
+    comicYellow: [[0, '#fff8cf'], [0.45, '#ffd84a'], [1, '#ef9f16']],
+    comicRed: [[0, '#ffe4dc'], [0.42, '#ff5347'], [1, '#a31318']],
+    paperCream: [[0, '#fffaf0'], [0.55, '#efe3c9'], [1, '#cdbb98']],
+    ivory: [[0, '#ffffff'], [0.45, '#f6efd9'], [1, '#d1bd8f']]
+  };
+
+  function getDesignFinish(opt) {
+    if (opt && (opt.finish === 'classic' || opt.finish === 'refined')) return opt.finish;
+    var el = document.getElementById('designFinish');
+    if (el && (el.value === 'classic' || el.value === 'refined')) return el.value;
+    try { return localStorage.getItem(DESIGN_FINISH_KEY) === 'classic' ? 'classic' : 'refined'; }
+    catch (e) { return 'refined'; }
+  }
+
+  function clampNum(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  function anchoredTheme(st, key) {
+    var hay = [key, st && st.name, st && st.meta && st.meta.cat, st && st.meta && (st.meta.tags || []).join(' ')]
+      .filter(Boolean).join(' ').toLowerCase();
+    var mood = st && st.smart;
+    if (!mood) {
+      if (/neon|glitch|vapor|cyber|霓虹|赛博|故障/.test(hay)) mood = 'neon';
+      else if (/ice|hockey|cold|platinum|silver|chrome|悬疑|科幻|冰|银/.test(hay)) mood = 'ice';
+      else if (/jade|botanical|royal|古言|宫廷|玄幻|云|玉/.test(hay)) mood = 'jade';
+      else if (/rose|sweet|candy|wedding|新娘|甜宠|婚礼|糖果|爱心/.test(hay)) mood = 'rose';
+      else if (/flame|revenge|apoc|noir|comic|revenge|复仇|烈焰|血|裂/.test(hay)) mood = 'flame';
+      else if (/ink|editorial|杂志|水墨/.test(hay)) mood = 'ink';
+      else mood = 'gold';
+    }
+    var themes = {
+      gold: { glow0: 'rgba(255,224,146,.14)', glow1: 'rgba(177,111,31,.05)', line: 'rgba(233,192,111,.72)', accent: '#e8bf68', spark: ['#fff7d9', '#f3c96d', '#ffffff'], heart: '#f4a1bd' },
+      rose: { glow0: 'rgba(255,177,203,.14)', glow1: 'rgba(214,63,111,.05)', line: 'rgba(244,143,176,.70)', accent: '#ef7da4', spark: ['#fff4f8', '#ffb2cb', '#ffe4b8'], heart: '#f06f9c' },
+      jade: { glow0: 'rgba(151,238,196,.12)', glow1: 'rgba(20,116,91,.05)', line: 'rgba(115,214,174,.66)', accent: '#43bd91', spark: ['#f3fff7', '#9df0cf', '#ffe7ad'], heart: '#e6c36c' },
+      ice: { glow0: 'rgba(183,234,255,.14)', glow1: 'rgba(43,103,150,.055)', line: 'rgba(154,215,242,.70)', accent: '#8bd4f1', spark: ['#ffffff', '#c8f2ff', '#d9d4ff'], heart: '#a9c7ff' },
+      neon: { glow0: 'rgba(132,244,255,.13)', glow1: 'rgba(255,72,205,.06)', line: 'rgba(116,239,255,.72)', accent: '#78efff', spark: ['#f4ffff', '#7df3ff', '#ff8be3'], heart: '#ff74d4' },
+      flame: { glow0: 'rgba(255,178,76,.14)', glow1: 'rgba(173,24,28,.06)', line: 'rgba(255,151,91,.72)', accent: '#ff9d57', spark: ['#fff1bd', '#ffb24d', '#ff6d5d'], heart: '#ff7c88' },
+      candy: { glow0: 'rgba(255,225,151,.12)', glow1: 'rgba(111,220,190,.05)', line: 'rgba(244,151,178,.70)', accent: '#f28bad', spark: ['#fffbe8', '#ffd978', '#9df0cf', '#ffb2cb'], heart: '#f06f9c' },
+      ink: { glow0: 'rgba(148,163,184,.12)', glow1: 'rgba(15,23,42,.05)', line: 'rgba(100,116,139,.58)', accent: '#475569', spark: ['#ffffff', '#cbd5e1'], heart: '#94a3b8' }
+    };
+    return themes[mood] || themes.gold;
+  }
+
+  function buildTextLayout(W, H, rows, PAD) {
+    var left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    var minSize = Infinity, maxSize = 0;
+    rows.forEach(function (r) {
+      var half = Math.min(r.met.w / 2, (r.maxLineW || r.met.w) / 2);
+      var cx = W / 2 + (r.dx || 0);
+      left = Math.min(left, cx - half);
+      right = Math.max(right, cx + half);
+      top = Math.min(top, r.baseline - r.met.asc);
+      bottom = Math.max(bottom, r.baseline + r.met.desc);
+      minSize = Math.min(minSize, r.size);
+      maxSize = Math.max(maxSize, r.size);
+    });
+    if (!isFinite(left)) { left = PAD; right = W - PAD; top = PAD; bottom = H - PAD; minSize = maxSize = 80; }
+    return { W: W, H: H, rows: rows, left: left, right: right, top: top, bottom: bottom,
+      cx: W / 2, cy: (top + bottom) / 2, width: right - left, height: bottom - top,
+      gapL: Math.max(0, left), gapR: Math.max(0, W - right), gapT: Math.max(0, top), gapB: Math.max(0, H - bottom),
+      minSize: minSize, maxSize: maxSize };
+  }
+
+  function drawAnchoredUnderlay(ctx, st, L, theme) {
+    ctx.save();
+    /* 光晕范围紧贴文字块；半径夹在画布内，避免渐变被画布边缘硬切。
+       关键：在缩放过的坐标系里画单位圆径向渐变，alpha 在椭圆边界恰好为 0，
+       旧实现用大圆渐变 + 椭圆路径裁剪，边界处 alpha 仍有 ~0.12，形成可见“补丁”。 */
+    var rx = Math.max(L.width * 0.50 + L.maxSize * 0.40, L.W * 0.16);
+    var ry = Math.max(L.height * 0.60 + L.maxSize * 0.28, L.maxSize * 0.90, L.H * 0.18);
+    rx = Math.min(rx, Math.max(30, Math.min(L.cx - 1, L.W - L.cx - 1)));
+    ry = Math.min(ry, Math.max(30, Math.min(L.cy - 1, L.H - L.cy - 1)));
+    ctx.translate(L.cx, L.cy);
+    ctx.scale(rx, ry);
+    var g = ctx.createRadialGradient(0, 0, 0.06, 0, 0, 1);
+    g.addColorStop(0, theme.glow0);
+    g.addColorStop(0.60, theme.glow1);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAnchoredDecor(ctx, st, L, theme) {
+    if (!L || !L.rows || !L.rows.length) return;
+    var u = clampNum(Math.min(L.maxSize * 0.072, L.minSize * 0.12, L.gapT * 0.46, L.gapB * 0.46, L.gapL * 0.30, L.gapR * 0.30), 4.5, 18);
+    var positions = [
+      [L.left - u * 0.25, L.top - u * 1.15, 0.82, 0],
+      [L.right + u * 0.25, L.top - u * 1.15, 1.00, 1],
+      [L.left - u * 0.10, L.bottom + u * 1.15, 0.72, 2],
+      [L.right + u * 0.10, L.bottom + u * 1.15, 0.88, 3]
+    ];
+    positions.forEach(function (p) {
+      var x = clampNum(p[0], u + 2, L.W - u - 2);
+      var y = clampNum(p[1], u + 2, L.H - u - 2);
+      var needTop = p[1] < L.cy, needLeft = p[0] < L.cx;
+      if (needTop && L.gapT < u * 1.4) return;
+      if (!needTop && L.gapB < u * 1.4) return;
+      if (needLeft && L.gapL < u * 0.5) x = L.left + u * 0.3;
+      if (!needLeft && L.gapR < u * 0.5) x = L.right - u * 0.3;
+      sparkle(ctx, x, y, u * p[2], theme.spark[p[3] % theme.spark.length]);
+    });
+
+    if (L.gapT >= Math.max(15, L.minSize * 0.34)) {
+      var topY = clampNum(L.top - Math.min(L.gapT * 0.58, L.minSize * 0.27), u + 5, L.H - u - 5);
+      if (st.smart === 'gold' || (!st.smart && /gold|baroque|ceo|royal|金|皇冠/.test(String(st.name || '')))) {
+        /* 皇冠按主标题字号取尺寸（旧逻辑取最小行字号，三行文案时仅 34px，缩到卡片几乎看不见），
+           并让冠带底边贴近首行字面，避免“小皇冠悬空” */
+        var cw = clampNum(L.maxSize * 0.34, 54, 108);
+        var crownH = cw * 0.66;
+        var crownGap = clampNum(L.maxSize * 0.08, 6, 18);
+        if (L.gapT >= crownH * 0.82 + crownGap * 0.4) {
+          var crownCy = L.top - crownGap - crownH * 0.30;
+          crownCy = clampNum(crownCy, crownH * 0.5 + 2, L.H - crownH * 0.5 - 2);
+          crown(ctx, L.cx, crownCy, cw, '#fff3bd', '#e7b84f');
+        }
+      } else if (st.smart === 'rose' || st.smart === 'candy') {
+        heart(ctx, L.cx, topY, clampNum(u * 1.45, 7, 24), theme.heart);
+        rule(ctx, L.cx - clampNum(L.width * 0.14, 32, 110) * 0.62, topY, clampNum(L.width * 0.10, 24, 82), theme.line, Math.max(1.4, L.minSize * 0.016));
+        rule(ctx, L.cx + clampNum(L.width * 0.14, 32, 110) * 0.62, topY, clampNum(L.width * 0.10, 24, 82), theme.line, Math.max(1.4, L.minSize * 0.016));
+      } else if (st.smart === 'flame') {
+        sparkle(ctx, L.cx, topY, clampNum(u * 1.55, 8, 26), theme.accent);
+        rule(ctx, L.cx, topY + u * 0.9, clampNum(L.width * 0.16, 34, 120), theme.line, Math.max(1.5, L.minSize * 0.017));
+      } else {
+        rule(ctx, L.cx, topY, clampNum(L.width * 0.16, 34, 128), theme.line, Math.max(1.5, L.minSize * 0.017));
+      }
+    }
+
+    if (L.gapB >= Math.max(13, L.minSize * 0.30)) {
+      var bottomY = clampNum(L.bottom + Math.min(L.gapB * 0.56, L.minSize * 0.25), u + 5, L.H - u - 5);
+      var bw = clampNum(L.width * 0.22, 52, 178);
+      swash(ctx, [L.cx - bw / 2, bottomY], [L.cx - bw * 0.18, bottomY + u * 0.55],
+            [L.cx + bw * 0.18, bottomY - u * 0.35], [L.cx + bw / 2, bottomY],
+            theme.line, clampNum(L.minSize * 0.026, 2.2, 6), clampNum(L.minSize * 0.012, 1.2, 3.4));
+      if (st.smart === 'rose' || st.smart === 'candy') {
+        heart(ctx, L.cx - bw * 0.62, bottomY - u * 0.1, u * 0.72, theme.heart);
+        heart(ctx, L.cx + bw * 0.62, bottomY - u * 0.1, u * 0.72, theme.heart);
+      }
+    }
+  }
+
+  Object.assign(STYLES, {
+    luxe_gilt: { name: '黑曜鎏金（2026 焕新 · 都市 / 霸总 / 复仇）', smart: 'gold', w: 1600, h: 760,
+      lines: [
+        { f: 'Playfair', c: 'rfGold', s: 178, cy: 310, ls: 6, sw1: 0.045, sw2: 0.010,
+          strokeC1: 'rgba(43,25,8,.96)', strokeC2: 'rgba(255,239,184,.55)',
+          shadowCol: 'rgba(54,31,8,.46)', shadowBlur: 18, shadowX: 0, shadowY: 10 },
+        { f: 'CinzelDeco', c: 'rfGoldSub', s: 72, cy: 525, ls: 10, sw1: 0.024, sw2: 0.006,
+          strokeC1: 'rgba(40,24,7,.94)', strokeC2: 'rgba(255,240,196,.50)',
+          shadowCol: 'rgba(0,0,0,.30)', shadowBlur: 9, shadowX: 0, shadowY: 5 }
+      ],
+      sparkles: [[250, 126, 18, '#fff4c8'], [1352, 142, 22, '#f5d27c'], [1450, 474, 12], [158, 472, 11]],
+      deco: function (ctx, W, H) {
+        crown(ctx, W / 2, H * 0.145, 92, '#fff3bd', '#e7b84f');
+        rule(ctx, W / 2, H * 0.80, 300, 'rgba(233,192,111,.62)', 2);
+      } },
+
+    soft_rose: { name: '奶油玫瑰（2026 焕新 · 现言 / 甜宠 / 婚礼）', smart: 'rose', w: 1600, h: 780,
+      lines: [
+        { f: 'Playfair', c: 'rfRose', s: 170, cy: 315, ls: 4, sw1: 0.038, sw2: 0.009,
+          strokeC1: 'rgba(91,18,42,.92)', strokeC2: 'rgba(255,231,238,.62)',
+          shadowCol: 'rgba(112,24,55,.34)', shadowBlur: 16, shadowX: 0, shadowY: 9 },
+        { f: 'GreatVibes', c: 'rfRoseSub', s: 124, cy: 540, sw1: 0.017, sw2: 0.004,
+          strokeC1: 'rgba(104,26,52,.80)', strokeC2: 'rgba(255,235,242,.50)', shadowCol: 'rgba(126,38,67,.22)', shadowBlur: 8, shadowY: 4 }
+      ],
+      sparkles: [[268, 138, 15, '#fff4f8'], [1328, 128, 19, '#ffc0d4'], [1450, 500, 11, '#ffe4b8'], [160, 486, 12]],
+      deco: function (ctx, W, H) {
+        heart(ctx, W / 2 - 250, H * 0.24, 18, 'rgba(240,111,156,.72)');
+        heart(ctx, W / 2 + 252, H * 0.22, 14, 'rgba(240,111,156,.62)');
+        swash(ctx, [W * 0.30, H * 0.80], [W * 0.42, H * 0.84], [W * 0.58, H * 0.76], [W * 0.70, H * 0.80], 'rgba(226,139,166,.58)', 5, 2);
+      } },
+
+    jade_cloud: { name: '青玉云纹（2026 焕新 · 古言 / 宫廷 / 玄幻）', smart: 'jade', w: 1600, h: 780,
+      lines: [
+        { f: 'CinzelDeco', c: 'rfJade', s: 158, cy: 310, ls: 8, sw1: 0.035, sw2: 0.010,
+          strokeC1: 'rgba(4,43,35,.94)', strokeC2: 'rgba(220,255,236,.55)',
+          shadowCol: 'rgba(7,61,49,.34)', shadowBlur: 15, shadowX: 0, shadowY: 9 },
+        { f: 'Playfair', c: 'rfJadeSub', s: 72, cy: 520, ls: 6, sw1: 0.022, sw2: 0.005,
+          strokeC1: 'rgba(4,40,30,.92)', strokeC2: 'rgba(222,255,240,.50)', shadowCol: 'rgba(0,0,0,.26)', shadowBlur: 8, shadowY: 5 }
+      ],
+      sparkles: [[250, 132, 16, '#f3fff7'], [1350, 150, 18, '#9df0cf'], [1450, 480, 11, '#ffe7ad'], [158, 470, 10]],
+      deco: function (ctx, W, H) {
+        rule(ctx, W / 2, H * 0.16, 250, 'rgba(130,224,184,.55)', 2);
+        leafSprig(ctx, W * 0.16, H * 0.80, 54, 'rgba(91,177,139,.62)', false);
+        leafSprig(ctx, W * 0.84, H * 0.80, 54, 'rgba(91,177,139,.62)', true);
+      } },
+
+    cold_platinum: { name: '冷铂悬疑（2026 焕新 · 悬疑 / 犯罪 / 科幻）', smart: 'ice', w: 1600, h: 760,
+      lines: [
+        { f: 'CinzelDeco', c: 'rfPlatinum', s: 164, cy: 305, ls: 8, sw1: 0.032, sw2: 0.009,
+          strokeC1: 'rgba(5,15,29,.96)', strokeC2: 'rgba(205,238,255,.48)',
+          shadowCol: 'rgba(28,82,121,.38)', shadowBlur: 18, shadowX: 0, shadowY: 10 },
+        { f: 'Playfair', c: 'rfIceSub', s: 74, cy: 520, ls: 5, sw1: 0.024, sw2: 0.006,
+          strokeC1: 'rgba(5,26,48,.94)', strokeC2: 'rgba(220,244,255,.55)', shadowCol: 'rgba(16,60,92,.30)', shadowBlur: 9, shadowY: 5 }
+      ],
+      sparkles: [[238, 126, 17, '#ffffff'], [1368, 138, 20, '#c8f2ff'], [1456, 470, 12], [150, 462, 10]],
+      deco: function (ctx, W, H) {
+        rule(ctx, W / 2, H * 0.15, 280, 'rgba(172,222,244,.55)', 2);
+        rule(ctx, W / 2, H * 0.81, 220, 'rgba(172,222,244,.42)', 2);
+      } },
+
+    flare_revenge: { name: '烈焰逆袭（2026 焕新 · 男频 / 重生 / 复仇）', smart: 'flame', w: 1600, h: 780,
+      lines: [
+        { f: 'Playfair', c: 'rfFlame', s: 178, cy: 318, ls: 4, sw1: 0.050, sw2: 0.012,
+          strokeC1: 'rgba(42,4,5,.97)', strokeC2: 'rgba(255,224,151,.58)',
+          shadowCol: 'rgba(104,12,16,.50)', shadowBlur: 18, shadowX: 0, shadowY: 11 },
+        { f: 'CinzelDeco', c: 'rfGold', s: 62, cy: 540, ls: 13, sw1: 0.018,
+          strokeC1: 'rgba(47,24,6,.86)', shadowCol: 'rgba(0,0,0,.35)', shadowBlur: 8, shadowY: 5 }
+      ],
+      sparkles: [[246, 138, 18, '#fff1bd'], [1358, 128, 21, '#ffb24d'], [1450, 492, 12, '#ff8577'], [158, 486, 11]],
+      deco: function (ctx, W, H) {
+        sparkle(ctx, W / 2, H * 0.145, 20, '#ffd77d');
+        swash(ctx, [W * 0.27, H * 0.82], [W * 0.40, H * 0.87], [W * 0.60, H * 0.76], [W * 0.73, H * 0.82], 'rgba(255,145,83,.55)', 6, 2);
+      } },
+
+    cream_pop: { name: '奶油贴纸（2026 焕新 · 喜剧 / 轻甜 / 家庭）', smart: 'candy', w: 1600, h: 760,
+      lines: [
+        { f: 'Playfair', c: 'rfCream', wordColors: ['rfCoral', 'rfButter', 'rfMint', 'rfLilac'], s: 166, cy: 315, ls: 3, sw1: 0.078, sw2: 0.018,
+          strokeC1: 'rgba(255,255,255,.98)', strokeC2: 'rgba(67,52,91,.88)',
+          shadowCol: 'rgba(79,66,139,.32)', shadowBlur: 4, shadowX: 8, shadowY: 10 },
+        { f: 'Playfair', c: 'rfCoralSub', s: 78, cy: 525, ls: 4, sw1: 0.046, sw2: 0.014,
+          strokeC1: 'rgba(255,255,255,.98)', strokeC2: 'rgba(140,28,38,.92)', shadowCol: 'rgba(116,53,72,.28)', shadowBlur: 3, shadowX: 5, shadowY: 7 }
+      ],
+      sparkles: [[245, 126, 17, '#fffbe8'], [1355, 142, 19, '#ffd978'], [1450, 470, 12, '#9df0cf'], [160, 462, 12, '#ffb2cb']],
+      deco: function (ctx, W, H) {
+        heart(ctx, W * 0.17, H * 0.25, 18, 'rgba(240,111,156,.75)');
+        heart(ctx, W * 0.83, H * 0.28, 15, 'rgba(53,185,142,.68)');
+        rule(ctx, W / 2, H * 0.82, 270, 'rgba(244,151,178,.55)', 3);
+      } }
+  });
+
   async function design(text, styleKey, opt) {
     var silent = !!(opt && opt.silent);
     if (!STYLES[styleKey]) console.warn('[花字] 未找到模板 ' + styleKey + '，已回退到 silver_red；请检查 STYLES 与下拉选项是否同源。');
@@ -6684,6 +7005,8 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       var measure = document.createElement('canvas').getContext('2d');
       var M = st.lines.length;
       var boxMode = !!(opt && opt.boxW);          // 文本框模式：宽度由卡片给定，字号锁定，只按宽度重排行数
+      var finish = getDesignFinish(opt);
+      var keepSmartDeco = boxMode && !!opt && opt.keepDeco !== false && !VOPT.pure;
       var PAD = boxMode ? Math.max(8, Math.round(opt.boxW * 0.03))
                         : Math.round(Math.min(st.w, st.h) * 0.07) + 24;
       // ① 折行（任何字符都不丢，标点跟随单词）
@@ -6706,12 +7029,26 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
           }
         }
       }
+      /* 文本框模式 · 焕新模板多行均衡字阶：
+         新模板角色多为「主标题 + 副标」两段式；当用户显式给出超过角色数的行时，
+         旧逻辑把第 3 行起全部压成副标小字，片头卡里变成“一个大标题 + 多行看不清的小字”。
+         仅对带 smart 标记的焕新模板生效，经典模板仍严格沿用原角色字号，零回归。 */
+      function boxRoleBase(i, role) {
+        var s = role.s || 150;
+        if (boxMode && st.smart && parts.length > M && i >= 1) {
+          var s0 = (st.lines[0] && st.lines[0].s) || s;
+          var floor = Math.max(s, Math.round(s0 * 0.58));   // 副标字号再小也不低于主字号的 58%
+          var t = parts.length <= 2 ? 1 : i / (parts.length - 1);
+          s = Math.round(s0 - (s0 - floor) * Math.pow(t, 0.9));  // 自首行向 floor 平滑递减
+        }
+        return s;
+      }
       function buildRows(scale, maxW) {
         var rs = [];
         for (var i = 0; i < parts.length; i++) {
           var role = st.lines[Math.min(i, M - 1)];
           /* 文本框模式：字号恒定，不随行数/字数变化，宽度变化只影响折行 */
-          var base = (role.s || 150) * boxFit * (boxMode ? 1 : (parts.length > M ? Math.max(0.66, M / parts.length) : 1)) * scale;
+          var base = boxRoleBase(i, role) * boxFit * (boxMode ? 1 : (parts.length > M ? Math.max(0.66, M / parts.length) : 1)) * scale;
           var wrapped = (st.keepLines && !boxMode) ? [parts[i]] : wrapLine(measure, parts[i], role.f, base, maxW || MAXW);
           for (var j = 0; j < wrapped.length; j++) {
             rs.push({ text: wrapped[j], role: role, size: j === 0 ? base : Math.round(base * 0.92), part: i });
@@ -6821,14 +7158,18 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       var cur = PAD;
       for (var k = 0; k < N0; k++) {
         var L = rows[k];
+        L.maxLineW = boxMode ? (drawMaxW || MAXW) : (W - PAD * 2);
         // 预设版式里 cy 是“视觉中心” → 换算成 alphabetic 基线
         L.baseline = (usePreset ? Math.round((L.role.cy || 0) + (L.met.asc - L.met.desc) / 2)
                                : Math.round(cur + L.topExt)) + (STAG ? Math.round(L.staggerDy || 0) : 0);
         cur += L.topExt + L.botExt + gap;
       }
+      var textLayout = keepSmartDeco ? buildTextLayout(W, H, rows, PAD) : null;
+      var anchorTheme = textLayout ? anchoredTheme(st, styleKey) : null;
       var c = document.createElement('canvas'); c.width = W; c.height = H;
       var ctx = c.getContext('2d', { willReadFrequently: true });
-      if (!boxMode && st.back) st.back(ctx, W, H);   // 文本框模式不要光晕：会随行数变形、盖住周边
+      if (keepSmartDeco && textLayout) drawAnchoredUnderlay(ctx, st, textLayout, anchorTheme);
+      else if (!boxMode && st.back) st.back(ctx, W, H);   // 经典模式保留模板自带背景氛围
       if (!boxMode && st.decoUnder && (usePreset || (st.decoAuto && N0 <= 3))) st.decoUnder(ctx, W, H);
       var wIdx = 0;
       for (k = 0; k < N0; k++) {
@@ -6843,12 +7184,14 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
           wordColors: L.role.wordColors || st.wordColors,
           tilt: L.tilt, dx: L.dx, maxW: boxMode ? (drawMaxW || MAXW) : (W - PAD * 2), strip: L.role.strip,
           ls: L.role.ls, chroma: L.role.chroma, skew: L.role.skew, extrude: L.role.extrude, halo: L.role.halo,
-          scatter: (STAG && STAG_MODE !== 'random') ? { mode: STAG_MODE, amp: STAG, seed: STAG_SEED } : null
+          scatter: (STAG && STAG_MODE !== 'random') ? { mode: STAG_MODE, amp: STAG, seed: STAG_SEED } : null,
+          finish: finish
         }, W);
         wIdx += String(L.text).split(/\s+/).filter(Boolean).length;
       }
       var N = N0;
-      /* 装饰/闪光按画布比例定位，重排时会压字或溢出 → 文本框模式只留文字本身 */
+      /* 文本框模式：使用按真实文字边界避让的智能装饰；非文本框模式保留模板原始坐标装饰 */
+      if (keepSmartDeco && textLayout) drawAnchoredDecor(ctx, st, textLayout, anchorTheme);
       if (!boxMode && st.deco && (usePreset || (st.decoAuto && N0 <= 3))) st.deco(ctx, W, H);
       if (!boxMode && st.underline && usePreset) brushUnderline(ctx, W / 2, H * 0.90, W * 0.52, st.underline);
       var SP = boxMode ? [] : (st.sparkles || []);
@@ -6894,7 +7237,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       }
       // ② 生成的花字，直接缓存给右侧「片头水印卡」用（等比模式复用）
       WM.art = trimCanvas(c);
-      WM.artKey = 'src|' + String(text || '').trim() + '|' + styleKey;
+      WM.artKey = 'src|' + String(text || '').trim() + '|' + styleKey + '|f' + finish + wmStaggerSig();
       state.result = { data: d, width: W, height: H, info: inf };
       state.designW = W;
       paint(state.result);
@@ -7008,7 +7351,9 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         tS: $('wmTitleScale') ? $('wmTitleScale').value : '100',
         lines: $('wmLines') ? $('wmLines').value : '0',
         logoHide: $('wmLogoHide') && $('wmLogoHide').getAttribute('aria-pressed') === 'true' ? '1' : '0',
-        wrap: $('wmAutoWrap') && $('wmAutoWrap').checked ? '1' : '0'
+        wrap: $('wmAutoWrap') && $('wmAutoWrap').checked ? '1' : '0',
+        finish: wmFinishValue(),
+        keepDeco: $('wmKeepDeco') && $('wmKeepDeco').checked ? '1' : '0'
       };
       localStorage.setItem(WM_KEY, JSON.stringify(o));
     } catch (e) {}
@@ -7023,6 +7368,11 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
        ['tS', 'wmTitleScale'], ['lines', 'wmLines']]
         .forEach(function (pr) { if (o[pr[0]] !== undefined && $(pr[1])) $(pr[1]).value = o[pr[0]]; });
       if (o.wrap !== undefined && $('wmAutoWrap')) $('wmAutoWrap').checked = o.wrap === '1';
+      if (o.keepDeco !== undefined && $('wmKeepDeco')) $('wmKeepDeco').checked = o.keepDeco === '1';
+      if ((o.finish === 'classic' || o.finish === 'refined') && $('designFinish')) {
+        $('designFinish').value = o.finish;
+        try { localStorage.setItem(DESIGN_FINISH_KEY, o.finish); } catch (e2) {}
+      }
       if (o.logoHide !== undefined && $('wmLogoHide')) setWmLogoHidden(o.logoHide === '1');
     } catch (e) {}
     if ($('wmMark')) { if (!$('wmMark').value) $('wmMark').value = 'CT-FY'; wmSyncMark(true); }
@@ -7045,6 +7395,20 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
   }
   /* 自动换行开关：超宽剧名按卡片宽度重新折行（默认开；勾掉 = 完全按用户换行） */
   function wmAutoWrapOn() { var el = $('wmAutoWrap'); return !el || el.checked; }
+  /* 质感模式：与③花字区 #designFinish 共用同一选择，默认焕新高级 */
+  function wmFinishValue() {
+    var el = $('designFinish');
+    return el && el.value === 'classic' ? 'classic' : 'refined';
+  }
+  /* 文本框重排时是否保留按真实文字边界智能排布的装饰（默认开） */
+  function wmKeepDecoOn() {
+    var el = $('wmKeepDeco');
+    return !el || el.checked;
+  }
+  /* ③成品 / ④非重排等比模式共用的 source 缓存键：质感模式变化也必须失效 */
+  function wmSrcArtKey(txt, styleKey) {
+    return 'src|' + txt + '|' + styleKey + '|f' + wmFinishValue() + wmStaggerSig();
+  }
   /* 剧名块的目标宽高比（宽:高）：竖屏偏方正、横屏可更宽。超过它就触发重新折行 */
   function wmTargetAspect() {
     var d = wmDims(), W = d[0], H = d[1];
@@ -7078,7 +7442,8 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
     var L = wmLines();
     return (wmAutoWrapOn() || L > 0)
       ? 'box|' + txt + '|' + styleKey + '|' + wmDims().join('x') + '|b' + wmBoxDesignW() + (L > 0 ? '|n' + L : '') + wmStaggerSig()
-      : 'src|' + txt + '|' + styleKey + wmStaggerSig();
+        + '|f' + wmFinishValue() + '|kd' + (wmKeepDecoOn() ? '1' : '0')
+      : wmSrcArtKey(txt, styleKey);
   }
 
   async function buildWm() {
@@ -7163,13 +7528,13 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
           /* 定宽画布不裁边：文字在框内居中，左右边距固定；高度随行数自然增减。
              指定行数时由 design 二分折行宽度，字号保持不变 */
           var _so = wmStaggerOpt();
-          var bArt = await design(txt, styleKey, { silent: true, boxW: wmBoxDesignW(), wantLines: wmLines() || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode });
+          var bArt = await design(txt, styleKey, { silent: true, boxW: wmBoxDesignW(), wantLines: wmLines() || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode, finish: wmFinishValue(), keepDeco: wmKeepDecoOn() });
           if (bArt && bArt.canvas) a = bArt.canvas;
         } else {
           var tAsp = wmTargetAspect(), wrapMax = 0;
           for (var ai = 0; ai < 3; ai++) {
             var _so = wmStaggerOpt();
-            var art = await design(txt, styleKey, { silent: true, maxW: 3400, wrapMax: wrapMax || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode });
+            var art = await design(txt, styleKey, { silent: true, maxW: 3400, wrapMax: wrapMax || undefined, stagger: _so.stagger, staggerMode: _so.staggerMode, finish: wmFinishValue() });
             if (!art || !art.canvas) break;
             var cand = trimCanvas(art.canvas);
             var asp = cand.width / Math.max(1, cand.height);
@@ -7228,7 +7593,7 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
       for (var i = 0; i < $('wmStyle').options.length; i++) if ($('wmStyle').options[i].value === sk) { has = true; break; }
       if (has) $('wmStyle').value = sk;
     }
-    WM.artKey = 'src|' + txt.trim() + '|' + $('wmStyle').value + wmStaggerSig();
+    WM.artKey = wmSrcArtKey(txt.trim(), $('wmStyle').value);
     /* 重排模式下卡片按自己的框宽生成（不用 ③ 的预设画布），保证宽度→行数行为一致 */
     if (WM.art && wmAutoWrapOn()) { WM.art = null; WM.artKey = ''; }
     if ($('wmSrcBadge')) { $('wmSrcBadge').textContent = '已同步 ③'; $('wmSrcBadge').style.display = 'inline-block'; }
@@ -7408,6 +7773,11 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         op.textContent = op.textContent.split('（')[0].split(' + ')[0].trim();
       });
     }
+    /* 先恢复本机记住的质感模式；wmLoad 中若片头卡配置另有保存值会再覆盖并回写 */
+    try {
+      var _f0 = localStorage.getItem(DESIGN_FINISH_KEY);
+      if ((_f0 === 'classic' || _f0 === 'refined') && $('designFinish')) $('designFinish').value = _f0;
+    } catch (eFinishInit) {}
     wmLoad();
     if (dst && !dst.value) dst.value = 'candy_sticker';
     wmSyncLabels();
@@ -7577,6 +7947,14 @@ window.__WM_LOGO2__ = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAY
         WM.art = null; WM.artKey = '';
         wmSave(); buildWm().catch(function () {});
         toast(this.checked ? '已开启：横向改框宽时剧名自动重排行数（字号不变）' : '已关闭：等比缩放整块花字（保留装饰）');
+      });
+    }
+    /* 智能装饰开关：仅影响文本框重排路径，切换即清缓存重绘 */
+    if ($('wmKeepDeco')) {
+      $('wmKeepDeco').addEventListener('change', function () {
+        WM.art = null; WM.artKey = '';
+        wmSave(); buildWm().catch(function () {});
+        toast(this.checked ? '已开启智能装饰：按实际文字边界避让排布星饰 / 光线 / 小皇冠' : '已关闭片头卡智能装饰：文本框内只保留文字');
       });
     }
     watchWm();
